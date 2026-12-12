@@ -87,7 +87,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
         <a class="btn btn-ghost" href="#quiz">Descobrir o meu material</a>
         <a class="btn btn-ghost" data-wa="Olá! Quero a amostra grátis do Coração Aberto." href="#">Pedir amostra grátis</a>
       </div>
-      <div class="proof"><span>Entrega por WhatsApp</span><span>PDF a partir de R$ 12,90</span><span>Impressão sob encomenda</span></div>
+      <div class="proof"><span>Entrega por WhatsApp</span><span>PDF a partir de R$ 14,90</span><span>Impressão sob encomenda</span></div>
     </div>
     <div class="scene">
       <img src="img/hero.jpg" alt="Planner digital no tablet, devocional aberto, xícara de café e marcador de Bíblia sobre uma mesa" width="1000" height="900">
@@ -267,7 +267,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
 <section class="band" aria-label="Destaques">
   <div class="wrap">
     <p class="q">Um tempo com Deus, todos os dias, sem complicação.</p>
-    <div class="nums"><div><b>28</b><span>materiais no catálogo</span></div><div><b>2</b><span>formatos: PDF e impresso</span></div><div><b>R$ 12,90</b><span>preço do primeiro PDF</span></div></div>
+    <div class="nums"><div><b>28</b><span>materiais no catálogo</span></div><div><b>2</b><span>formatos: PDF e impresso</span></div><div><b>R$ 14,90</b><span>preço do primeiro PDF</span></div></div>
   </div>
 </section>
 
@@ -377,7 +377,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     <div class="cmp">
       <div class="opt dig">
         <h3>PDF digital</h3>
-        <div class="from">A partir de R$ 12,90</div>
+        <div class="from">A partir de R$ 14,90</div>
         <ul>
           <li>Entrega imediata pelo WhatsApp</li>
           <li>Use no tablet, no celular ou imprima em casa</li>
@@ -388,7 +388,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
       </div>
       <div class="opt pri">
         <h3>Impresso e encadernado</h3>
-        <div class="from">A partir de R$ 29,90 · sob encomenda</div>
+        <div class="from">A partir de R$ 34,90 · sob encomenda</div>
         <ul>
           <li>Impressão colorida em papel de qualidade, com capa</li>
           <li>Encadernação em espiral, pronto para usar</li>
@@ -619,34 +619,34 @@ const CATS = [
 ];
 /* d = PDF, i = impresso (null = só digital) */
 const P = [
- {id:"devocional30",c:"devocionais",n:"Devocional 30 dias com Deus",t:"Um tema por dia, com texto bíblico, reflexão e perguntas de aplicação.",pg:"72 páginas · A5",d:29.90,i:79.90},
- {id:"maes",c:"devocionais",n:"Devocional para mães",t:"30 dias de maternidade e fé, com oração e espaço para anotar.",pg:"33 páginas · A5",d:27.90,i:59.90},
- {id:"casais",c:"devocionais",n:"Devocional para casais e noivos",t:"Temas e perguntas para ler, conversar e orar juntos.",pg:"33 páginas · A5",d:29.90,i:59.90},
- {id:"advento",c:"devocionais",n:"Advento em família",t:"24 dias até o Natal, com atividade diária para fazer em casa.",pg:"27 páginas · A5",d:24.90,i:54.90},
- {id:"natal",c:"devocionais",n:"Kit Natal, decoração",t:"Calendário de Advento, cartões, tags de presente e banner para imprimir.",pg:"6 páginas · A4",d:19.90,i:39.90},
- {id:"pascoa",c:"devocionais",n:"Kit Páscoa",t:"Devocional de 7 e de 40 dias, caça-palavras, quiz e ovos da promessa.",pg:"18 páginas · A5",d:24.90,i:54.90},
- {id:"planner",c:"planners",n:"Planner cristão",t:"Mensal e semanal, metas, versículo da semana e lista de oração.",pg:"151 páginas · A5",d:39.90,i:129.90},
- {id:"digital",c:"planners",n:"Planner digital clicável",t:"PDF com links e campos. Duas versões no pacote: para digitar e para caneta.",pg:"101 páginas · 2 versões",d:44.90,i:null},
- {id:"jdev",c:"planners",n:"Journal devocional",t:"56 dias guiados com leitura, reflexão, gratidão e oração.",pg:"82 páginas · A5",d:34.90,i:89.90},
- {id:"memorias",c:"planners",n:"Journal de memórias",t:"Para casal, mãe ou noiva. Escolha a versão. Ótimo presente.",pg:"30 páginas · A5 · preço por versão",d:29.90,i:64.90},
- {id:"gratidao",c:"planners",n:"Journal de gratidão",t:"90 dias para enxergar as bênçãos, em três fases.",pg:"96 páginas · A5",d:27.90,i:74.90},
- {id:"jejum",c:"planners",n:"Journal de jejum",t:"Preparação, diário de 21 dias e testemunho.",pg:"28 páginas · A5",d:24.90,i:54.90},
- {id:"respondidas",c:"planners",n:"Journal de orações respondidas",t:"Um registro para guardar a história de Deus com você.",pg:"19 páginas · A5",d:24.90,i:49.90},
- {id:"financas",c:"planners",n:"Planner de finanças cristão",t:"Orçamento, dízimo, metas, dívidas e poupança, em 12 meses.",pg:"31 páginas · A5",d:34.90,i:69.90},
- {id:"estudos",c:"planners",n:"Planner de estudos bíblicos",t:"30 estudos pelo método observar, interpretar e aplicar.",pg:"35 páginas · A5",d:29.90,i:69.90},
- {id:"leitura",c:"planners",n:"Planner de leitura bíblica",t:"A Bíblia em 1 ano, em ordem cronológica ou por livros, com checklist.",pg:"34 páginas · A5",d:24.90,i:69.90},
- {id:"mulheres",c:"planners",n:"Planner da mulher de fé",t:"90 dias de metas, hábitos e versículo da semana.",pg:"18 páginas · A5",d:29.90,i:59.90},
- {id:"homens",c:"planners",n:"Planner do homem de fé",t:"90 dias de liderança, família e propósito.",pg:"18 páginas · A5",d:29.90,i:59.90},
- {id:"jovens",c:"planners",n:"Planner jovem de fé",t:"90 dias de estudos, sonhos e propósito.",pg:"18 páginas · A5",d:29.90,i:59.90},
- {id:"tracker",c:"planners",n:"Tracker de hábitos espirituais",t:"Uma folha por mês: oração, leitura, gratidão e jejum.",pg:"16 páginas · A4",d:14.90,i:34.90},
- {id:"versiculos",c:"cartoes",n:"Kit de versículos",t:"42 cartões para geladeira, bolsa ou Bíblia.",pg:"10 páginas · A4",d:17.90,i:44.90},
- {id:"marcadores",c:"cartoes",n:"Marcadores de Bíblia",t:"20 modelos para imprimir e recortar.",pg:"5 páginas · A4",d:12.90,i:29.90},
- {id:"cartoes_oracao",c:"cartoes",n:"Cartões de oração",t:"36 cartões, por pessoa e por tema.",pg:"8 páginas · A4",d:19.90,i:49.90},
- {id:"aniv_casamento",c:"cartoes",n:"Cartões de aniversário e casamento",t:"24 cartões com mensagem e versículo.",pg:"8 páginas · A4",d:17.90,i:44.90},
- {id:"celula",c:"igreja",n:"Estudo de célula",t:"12 encontros prontos, com texto, perguntas e oração.",pg:"27 páginas · A5",d:34.90,i:69.90},
- {id:"lideres",c:"igreja",n:"Kit para líderes",t:"Planejamento, membros, presença, acompanhamento e visitas.",pg:"29 páginas · A5",d:39.90,i:79.90},
- {id:"oracao_grupo",c:"igreja",n:"Livreto de oração em grupo",t:"Um roteiro por semana, durante 12 semanas.",pg:"27 páginas · A5",d:24.90,i:59.90},
- {id:"escola",c:"igreja",n:"Escola dominical infantil",t:"8 histórias para colorir, jogo da memória, quiz e certificado.",pg:"14 páginas · A4",d:34.90,i:69.90}
+ {id:"devocional30",c:"devocionais",n:"Devocional 30 dias com Deus",t:"Um tema por dia, com texto bíblico, reflexão e perguntas de aplicação.",pg:"72 páginas · A5",d:34.90,i:89.90},
+ {id:"maes",c:"devocionais",n:"Devocional para mães",t:"30 dias de maternidade e fé, com oração e espaço para anotar.",pg:"33 páginas · A5",d:29.90,i:69.90},
+ {id:"casais",c:"devocionais",n:"Devocional para casais e noivos",t:"Temas e perguntas para ler, conversar e orar juntos.",pg:"33 páginas · A5",d:34.90,i:69.90},
+ {id:"advento",c:"devocionais",n:"Advento em família",t:"24 dias até o Natal, com atividade diária para fazer em casa.",pg:"27 páginas · A5",d:29.90,i:64.90},
+ {id:"natal",c:"devocionais",n:"Kit Natal, decoração",t:"Calendário de Advento, cartões, tags de presente e banner para imprimir.",pg:"6 páginas · A4",d:24.90,i:44.90},
+ {id:"pascoa",c:"devocionais",n:"Kit Páscoa",t:"Devocional de 7 e de 40 dias, caça-palavras, quiz e ovos da promessa.",pg:"18 páginas · A5",d:29.90,i:64.90},
+ {id:"planner",c:"planners",n:"Planner cristão",t:"Mensal e semanal, metas, versículo da semana e lista de oração.",pg:"151 páginas · A5",d:44.90,i:149.90},
+ {id:"digital",c:"planners",n:"Planner digital clicável",t:"PDF com links e campos. Duas versões no pacote: para digitar e para caneta.",pg:"101 páginas · 2 versões",d:49.90,i:null},
+ {id:"jdev",c:"planners",n:"Journal devocional",t:"56 dias guiados com leitura, reflexão, gratidão e oração.",pg:"82 páginas · A5",d:39.90,i:104.90},
+ {id:"memorias",c:"planners",n:"Journal de memórias",t:"Para casal, mãe ou noiva. Escolha a versão. Ótimo presente.",pg:"30 páginas · A5 · preço por versão",d:34.90,i:74.90},
+ {id:"gratidao",c:"planners",n:"Journal de gratidão",t:"90 dias para enxergar as bênçãos, em três fases.",pg:"96 páginas · A5",d:29.90,i:84.90},
+ {id:"jejum",c:"planners",n:"Journal de jejum",t:"Preparação, diário de 21 dias e testemunho.",pg:"28 páginas · A5",d:29.90,i:64.90},
+ {id:"respondidas",c:"planners",n:"Journal de orações respondidas",t:"Um registro para guardar a história de Deus com você.",pg:"19 páginas · A5",d:29.90,i:54.90},
+ {id:"financas",c:"planners",n:"Planner de finanças cristão",t:"Orçamento, dízimo, metas, dívidas e poupança, em 12 meses.",pg:"31 páginas · A5",d:39.90,i:79.90},
+ {id:"estudos",c:"planners",n:"Planner de estudos bíblicos",t:"30 estudos pelo método observar, interpretar e aplicar.",pg:"35 páginas · A5",d:34.90,i:79.90},
+ {id:"leitura",c:"planners",n:"Planner de leitura bíblica",t:"A Bíblia em 1 ano, em ordem cronológica ou por livros, com checklist.",pg:"34 páginas · A5",d:29.90,i:79.90},
+ {id:"mulheres",c:"planners",n:"Planner da mulher de fé",t:"90 dias de metas, hábitos e versículo da semana.",pg:"18 páginas · A5",d:34.90,i:69.90},
+ {id:"homens",c:"planners",n:"Planner do homem de fé",t:"90 dias de liderança, família e propósito.",pg:"18 páginas · A5",d:34.90,i:69.90},
+ {id:"jovens",c:"planners",n:"Planner jovem de fé",t:"90 dias de estudos, sonhos e propósito.",pg:"18 páginas · A5",d:34.90,i:69.90},
+ {id:"tracker",c:"planners",n:"Tracker de hábitos espirituais",t:"Uma folha por mês: oração, leitura, gratidão e jejum.",pg:"16 páginas · A4",d:14.90,i:39.90},
+ {id:"versiculos",c:"cartoes",n:"Kit de versículos",t:"42 cartões para geladeira, bolsa ou Bíblia.",pg:"10 páginas · A4",d:19.90,i:49.90},
+ {id:"marcadores",c:"cartoes",n:"Marcadores de Bíblia",t:"20 modelos para imprimir e recortar.",pg:"5 páginas · A4",d:14.90,i:34.90},
+ {id:"cartoes_oracao",c:"cartoes",n:"Cartões de oração",t:"36 cartões, por pessoa e por tema.",pg:"8 páginas · A4",d:24.90,i:54.90},
+ {id:"aniv_casamento",c:"cartoes",n:"Cartões de aniversário e casamento",t:"24 cartões com mensagem e versículo.",pg:"8 páginas · A4",d:19.90,i:49.90},
+ {id:"celula",c:"igreja",n:"Estudo de célula",t:"12 encontros prontos, com texto, perguntas e oração.",pg:"27 páginas · A5",d:39.90,i:79.90},
+ {id:"lideres",c:"igreja",n:"Kit para líderes",t:"Planejamento, membros, presença, acompanhamento e visitas.",pg:"29 páginas · A5",d:44.90,i:89.90},
+ {id:"oracao_grupo",c:"igreja",n:"Livreto de oração em grupo",t:"Um roteiro por semana, durante 12 semanas.",pg:"27 páginas · A5",d:29.90,i:69.90},
+ {id:"escola",c:"igreja",n:"Escola dominical infantil",t:"8 histórias para colorir, jogo da memória, quiz e certificado.",pg:"14 páginas · A4",d:39.90,i:79.90}
 ];
 const WHO = {devocional30:["eu"],maes:["eu","familia"],casais:["casal"],advento:["familia"],natal:["familia"],pascoa:["familia"],planner:["eu"],digital:["eu"],jdev:["eu"],memorias:["casal","familia"],gratidao:["eu"],jejum:["eu"],respondidas:["eu"],financas:["eu","familia"],estudos:["eu","celula"],leitura:["eu"],mulheres:["eu"],homens:["eu"],jovens:["eu"],tracker:["eu"],versiculos:["eu","familia"],marcadores:["eu"],cartoes_oracao:["eu","familia"],aniv_casamento:["casal","familia"],celula:["celula"],lideres:["celula"],oracao_grupo:["celula"],escola:["celula","familia"]};
 P.forEach(p=>p.w=WHO[p.id]||[]);
@@ -805,11 +805,11 @@ document.addEventListener("click",e=>{
 });
 
 const COMBOS = [
- {n:"Combo Devoção",ids:["devocional30","jdev","versiculos"],p:64.90,pi:189.90,l:["Devocional 30 dias com Deus","Journal devocional","Kit de versículos"]},
- {n:"Combo Planejamento",ids:["planner","digital","leitura"],p:89.90,idsP:["planner","leitura"],pi:179.90,l:["Planner cristão","Planner digital (2 versões)","Planner de leitura bíblica"],lP:["Planner cristão","Planner de leitura bíblica","Brinde: Planner digital em PDF"]},
- {n:"Combo Família",ids:["maes","casais","advento","pascoa"],p:79.90,pi:199.90,l:["Devocional para mães","Devocional para casais","Advento em família","Kit Páscoa"]},
- {n:"Combo Igreja",ids:["celula","lideres","oracao_grupo","escola"],p:99.90,pi:239.90,l:["Estudo de célula","Kit para líderes","Livreto de oração em grupo","Escola dominical infantil"]},
- {n:"Combo Hábitos e Estudo",ids:["tracker","gratidao","jejum","estudos","respondidas"],p:99.90,pi:249.90,l:["Tracker de hábitos","Journal de gratidão","Journal de jejum","Planner de estudos bíblicos","Journal de orações respondidas"]}
+ {n:"Combo Devoção",ids:["devocional30","jdev","versiculos"],p:74.90,pi:219.90,l:["Devocional 30 dias com Deus","Journal devocional","Kit de versículos"]},
+ {n:"Combo Planejamento",ids:["planner","digital","leitura"],p:104.90,idsP:["planner","leitura"],pi:204.90,l:["Planner cristão","Planner digital (2 versões)","Planner de leitura bíblica"],lP:["Planner cristão","Planner de leitura bíblica","Brinde: Planner digital em PDF"]},
+ {n:"Combo Família",ids:["maes","casais","advento","pascoa"],p:89.90,pi:229.90,l:["Devocional para mães","Devocional para casais","Advento em família","Kit Páscoa"]},
+ {n:"Combo Igreja",ids:["celula","lideres","oracao_grupo","escola"],p:114.90,pi:274.90,l:["Estudo de célula","Kit para líderes","Livreto de oração em grupo","Escola dominical infantil"]},
+ {n:"Combo Hábitos e Estudo",ids:["tracker","gratidao","jejum","estudos","respondidas"],p:114.90,pi:284.90,l:["Tracker de hábitos","Journal de gratidão","Journal de jejum","Planner de estudos bíblicos","Journal de orações respondidas"]}
 ];
 const ALL = P.map(p=>p.id);
 let cmode = "pdf";
@@ -823,7 +823,7 @@ function comboCard(c){
   const list = (pdf ? c.l : (c.lP||c.l)).map(x=>`<li>${x}</li>`).join("");
   return `<div class="cb${pdf?"":" imp"}"><span class="fmt">${pdf?"PDF":"Impresso e encadernado"}</span><h3>${c.n}</h3><ul>${list}</ul><span class="save">Economize ${pct}%</span><div><div class="old">de ${brl(old)}</div><div class="price">${brl(price)}</div>${pdf?"":'<div class="fr">+ frete, calculado pelo seu CEP</div>'}</div><button type="button" class="btn btn-primary cbadd" data-k="combo${COMBOS.indexOf(c)}:${pdf?"d":"i"}" data-n="${c.n}" data-f="${pdf?"d":"i"}" data-p="${price}" aria-pressed="${cart.has("combo"+COMBOS.indexOf(c)+":"+(pdf?"d":"i"))}">${cart.has("combo"+COMBOS.indexOf(c)+":"+(pdf?"d":"i"))?"✓ No carrinho":"Adicionar ao carrinho"}</button></div>`;
 }
-const full = {n:"Biblioteca Coração Aberto",ids:ALL,p:297.00,l:["Todos os 28 materiais do catálogo em PDF","As 3 versões do Journal de memórias (casal, mãe e noiva)","Planner digital nas versões digitar e caneta"]};
+const full = {n:"Biblioteca Coração Aberto",ids:ALL,p:339.90,l:["Todos os 28 materiais do catálogo em PDF","As 3 versões do Journal de memórias (casal, mãe e noiva)","Planner digital nas versões digitar e caneta"]};
 function bigCard(){
   if(cmode==="pdf"){
     const old = sumOf(full.ids), pct = Math.round((1-full.p/old)*100);
@@ -934,7 +934,7 @@ const KB = {
  imprimir:{q:"Posso imprimir em casa?",a:"Pode, para uso pessoal e da sua família. Imprima em tamanho real (sem a opção 'ajustar à página'). Papel sulfite 90 g funciona bem, e dá para encadernar em uma gráfica rápida.",next:["revenda","dig","igreja"]},
  revenda:{q:"Posso revender ou compartilhar?",a:"Não. O arquivo é para uso pessoal. Não é permitido revender, repassar ou compartilhar em grupos. Se você quer vender impressos, fale com a gente no WhatsApp.",next:["igreja","imprimir","atendente"]},
  igreja:{q:"Compra para igreja ou célula",a:"O material para célula e igreja pode ser usado com o seu grupo. Para impressos em quantidade, passamos um orçamento com desconto no WhatsApp. Diga quantas unidades e quais materiais.",next:["combos","prazo","atendente"]},
- combos:{q:"Tem desconto em combos?",a:`Tem sim. Os <b>combos em PDF</b> têm de 18% a 26% de desconto, e a <b>Biblioteca completa</b> sai por ${brl(297)}. Os <b>combos impressos</b> também têm desconto, um pouco menor porque há custo de gráfica. Veja na seção <a href="#combos">Combos</a>.`,next:["dig","pag","escolher"]},
+ combos:{q:"Tem desconto em combos?",a:`Tem sim. Os <b>combos em PDF</b> têm de 16% a 28% de desconto, e a <b>Biblioteca completa</b> sai por ${brl(339.90)}. Os <b>combos impressos</b> também têm desconto, um pouco menor porque há custo de gráfica. Veja na seção <a href="#combos">Combos</a>.`,next:["dig","pag","escolher"]},
  pers:{q:"Faz material personalizado?",a:"Fazemos, caso a caso: capa com nome, versão para igreja e materiais sob medida. Conte o que você precisa no WhatsApp ou no direct do Instagram.",next:["igreja","atendente","pag"]},
  garantia:{q:"Tem garantia?",a:"Para o PDF, sim: se o arquivo não abrir ou vier com defeito, a gente corrige ou devolve o valor.",next:["pdf","pag","amostra"]},
  amostra:{q:"Tem amostra grátis?",a:`Tem. É um PDF com páginas de 4 materiais para você conhecer o estilo. ${link(wa("Olá! Quero a amostra grátis do Coração Aberto."),"Peça no WhatsApp")} e enviamos para você. Também dá para ver páginas de exemplo em cada cartão, no botão "Ver páginas de exemplo".`,next:["garantia","escolher","combos"]},
