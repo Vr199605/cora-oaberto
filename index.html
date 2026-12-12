@@ -178,7 +178,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     <div class="head">
       <div class="eyebrow">Catálogo</div>
       <h2>Escolha o que combina com a sua fase</h2>
-      <p>Toque no preço do PDF ou do impresso para montar o seu pedido. No fim, um botão envia tudo de uma vez no WhatsApp.</p>
+      <p>Toque no preço do PDF ou do impresso para adicionar ao carrinho. Revise o carrinho e finalize tudo de uma vez no WhatsApp.</p>
     </div>
     <div class="whoq" id="whoq">Para quem é o material?</div>
     <div class="chips" id="who" role="group" aria-labelledby="whoq"></div>
@@ -296,7 +296,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
   <div class="wrap">
     <div class="head"><div class="eyebrow">Como comprar</div><h2>Três passos, sem cadastro</h2></div>
     <div class="steps">
-      <div class="step"><h3>Escolha o material</h3><p>Toque nos preços para montar o pedido. Um botão envia a lista inteira de uma vez no WhatsApp.</p></div>
+      <div class="step"><h3>Escolha o material</h3><p>Adicione ao carrinho, revise os itens e finalize no WhatsApp com a lista inteira em uma só mensagem.</p></div>
       <div class="step"><h3>Pague por Pix ou dinheiro</h3><p>Você recebe o valor e a chave Pix. O PDF é pago por Pix. Dinheiro vale para o impresso, na retirada ou entrega combinada.</p></div>
       <div class="step"><h3>Receba e comece</h3><p>O PDF chega logo após a confirmação. O impresso segue para produção e envio.</p></div>
     </div>
@@ -401,9 +401,15 @@ footer a{color:#F2C9BE}
 .ci button{background:none;border:0;color:var(--ink-2);font-size:1.3rem;cursor:pointer;padding:0 8px;line-height:1}
 .chint{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--sage-l);font-size:.8rem;color:#3f5634;line-height:1.5}
 .chint a{font-weight:700;color:#3f5634}
+.ctitle{font-family:var(--serif);font-size:1.2rem;color:#5B4A3F;margin-bottom:4px}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 2px;font-size:.9rem}
+.ctot strong{font-family:var(--serif);font-size:1.35rem;color:var(--rose-d)}
 .cnote{font-size:.74rem;color:var(--ink-2);margin:8px 0 6px}
 .cclear{background:none;border:0;font:600 .74rem var(--sans);color:var(--ink-2);text-decoration:underline;cursor:pointer;margin-bottom:8px}
 .cart-row .btn{padding:.9rem 1.2rem;font-size:.8rem;white-space:nowrap}
+.cbadd[aria-pressed="true"]{background:#4F6642;box-shadow:none}
+.cact{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px 0 14px;position:sticky;bottom:0;background:var(--paper)}
+.cact .btn{padding:.9rem 1.2rem;font-size:.8rem}
 body.has-cart .fab{bottom:150px}
 body.has-cart .chatfab{bottom:86px}
 body.has-cart footer{padding-bottom:110px}
@@ -412,8 +418,8 @@ body.has-cart footer{padding-bottom:110px}
 <div class="cartbar" id="cartbar" hidden>
   <div class="cart-sheet" id="cartsheet" hidden></div>
   <div class="cart-row">
-    <button class="cart-tg" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartsheet"><span class="n" id="cartN">0</span><span class="t" id="cartT">R$ 0,00</span><span class="v">ver pedido</span></button>
-    <a class="btn btn-primary" id="cartSend" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+    <button class="cart-tg" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartsheet"><span class="n" id="cartN">0</span><span class="t" id="cartT">R$ 0,00</span><span class="v">carrinho</span></button>
+    <button class="btn btn-primary" id="cartOpen" type="button">Ver carrinho</button>
   </div>
 </div>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt">
@@ -517,7 +523,7 @@ function renderChips(){
 }
 function priceBtn(p,f){
   const on = cart.has(p.id+":"+f);
-  return `<button type="button" class="pr${f==="i"?" imp":""}" data-id="${p.id}" data-f="${f}" aria-pressed="${on}"><small>${f==="d"?"PDF":"Impresso"}</small><strong>${brl(priceOf(p,f))}</strong><em>${on?"✓ no pedido":"+ adicionar"}</em></button>`;
+  return `<button type="button" class="pr${f==="i"?" imp":""}" data-id="${p.id}" data-f="${f}" aria-pressed="${on}"><small>${f==="d"?"PDF":"Impresso"}</small><strong>${brl(priceOf(p,f))}</strong><em>${on?"✓ No carrinho":"Adicionar ao carrinho"}</em></button>`;
 }
 function card(p){
   const cb = COMBOS.find(c=>c.ids.includes(p.id));
@@ -545,23 +551,24 @@ function renderStart(){
   startgrid.innerHTML = ["devocional30","versiculos","marcadores"].map(id=>card(byId[id])).join("") + sample;
 }
 function refreshBtns(){
+  document.querySelectorAll(".cbadd").forEach(b=>{const on=cart.has(b.dataset.k);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ No carrinho":"Adicionar ao carrinho"});
   document.querySelectorAll(".pr[data-id]").forEach(b=>{
     const on = cart.has(b.dataset.id+":"+b.dataset.f);
     b.setAttribute("aria-pressed",on);
-    b.querySelector("em").textContent = on?"✓ no pedido":"+ adicionar";
+    b.querySelector("em").textContent = on?"✓ No carrinho":"Adicionar ao carrinho";
   });
 }
 const cartBar=document.getElementById("cartbar"), cartSheet=document.getElementById("cartsheet"), cartToggle=document.getElementById("cartToggle");
 function cartMsg(total){
   let t="Olá! Quero fazer um pedido:\n";
-  cart.forEach(v=>{const p=byId[v.id];t+=`• ${v.f==="d"?"PDF":"Impresso"}: ${p.n} (${brl(priceOf(p,v.f))})\n`});
+  cart.forEach(v=>{t+=`• ${v.f==="d"?"PDF":"Impresso"}: ${v.name} (${brl(v.price)})\n`});
   t+=`Total: ${brl(total)}`;
   if([...cart.values()].some(v=>v.f==="i")) t+=" (impressos com frete à parte)";
   return t;
 }
 function cartHints(){
-  const pdf=new Set([...cart.values()].filter(v=>v.f==="d").map(v=>v.id));
-  const imp=new Set([...cart.values()].filter(v=>v.f==="i").map(v=>v.id));
+  const pdf=new Set([...cart.values()].filter(v=>v.f==="d"&&v.id).map(v=>v.id));
+  const imp=new Set([...cart.values()].filter(v=>v.f==="i"&&v.id).map(v=>v.id));
   const out=[];
   COMBOS.forEach(c=>{
     if(c.ids.every(id=>pdf.has(id))){const s=sumOf(c.ids)-c.p;out.push(`Dica: estes PDFs formam o <b>${c.n}</b>. No combo sai por ${brl(c.p)}, economia de ${brl(s)}. <a href="#combos" data-cmode="pdf">Ver combo</a>`)}
@@ -571,22 +578,25 @@ function cartHints(){
   return out;
 }
 function renderCart(){
-  const n=cart.size; let total=0; cart.forEach(v=>total+=priceOf(byId[v.id],v.f));
+  const n=cart.size; let total=0; cart.forEach(v=>total+=v.price);
   cartBar.hidden = n===0; document.body.classList.toggle("has-cart",n>0);
   document.getElementById("cartN").textContent=n; document.getElementById("cartT").textContent=brl(total);
-  document.getElementById("cartSend").href = wa(cartMsg(total));
-  const items=[...cart.entries()].map(([k,v])=>{const p=byId[v.id];return `<div class="ci"><div><span class="f">${v.f==="d"?"PDF":"Impresso"}</span>${p.n}</div><div><strong>${brl(priceOf(p,v.f))}</strong><button type="button" data-rm="${k}" aria-label="Remover ${p.n}">×</button></div></div>`}).join("");
+  const items=[...cart.entries()].map(([k,v])=>`<div class="ci"><div><span class="f">${v.f==="d"?"PDF":"Impresso"}</span>${v.name}</div><div><strong>${brl(v.price)}</strong><button type="button" data-rm="${k}" aria-label="Remover ${v.name}">×</button></div></div>`).join("");
   const hints=cartHints().map(h=>`<div class="chint">${h}</div>`).join("");
   const note = [...cart.values()].some(v=>v.f==="i") ? `<div class="cnote">Impressos: o frete é calculado pelo seu CEP e combinado no WhatsApp.</div>` : "";
-  cartSheet.innerHTML = items+hints+note+`<button type="button" class="cclear" id="cclear">Limpar pedido</button>`;
+  cartSheet.innerHTML = `<div class="ctitle">Seu carrinho</div>`+items+hints+note+`<div class="ctot"><span>Total</span><strong>${brl(total)}</strong></div><div class="cact"><button type="button" class="cclear" id="cclear">Limpar carrinho</button><span><button type="button" class="btn btn-ghost" id="ckeep">Continuar escolhendo</button> <a class="btn btn-primary" id="cartSend" href="${wa(cartMsg(total))}" target="_blank" rel="noopener">Finalizar no WhatsApp</a></span></div>`;
   if(n===0){cartSheet.hidden=true;cartToggle.setAttribute("aria-expanded","false")}
   refreshBtns();
 }
-function toggleItem(id,f){const k=id+":"+f; cart.has(k)?cart.delete(k):cart.set(k,{id,f}); renderCart()}
-cartToggle.addEventListener("click",()=>{const o=cartSheet.hidden;cartSheet.hidden=!o;cartToggle.setAttribute("aria-expanded",String(o))});
+function toggleItem(id,f){const k=id+":"+f; if(cart.has(k))cart.delete(k); else {const p=byId[id];cart.set(k,{id,f,name:p.n,price:priceOf(p,f)})} renderCart()}
+function toggleCombo(k,name,f,price){ if(cart.has(k))cart.delete(k); else cart.set(k,{f,name,price}); renderCart() }
+function setSheet(open){cartSheet.hidden=!open;cartToggle.setAttribute("aria-expanded",String(open));document.getElementById("cartOpen").textContent=open?"Fechar carrinho":"Ver carrinho"}
+cartToggle.addEventListener("click",()=>setSheet(cartSheet.hidden));
+document.getElementById("cartOpen").addEventListener("click",()=>setSheet(cartSheet.hidden));
 cartSheet.addEventListener("click",e=>{
   const r=e.target.closest("[data-rm]"); if(r){cart.delete(r.dataset.rm);renderCart();return}
   if(e.target.id==="cclear"){cart.clear();renderCart()}
+  if(e.target.id==="ckeep")setSheet(false);
 });
 /* pré-visualização */
 const pvEl=document.getElementById("pv"); let pvFrom=null;
@@ -605,6 +615,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pvEl.hidden)closeP
 document.addEventListener("click",e=>{
   const pr=e.target.closest(".pr[data-id]"); if(pr){toggleItem(pr.dataset.id,pr.dataset.f);return}
   const pvb=e.target.closest("[data-pv]"); if(pvb){openPV(pvb.dataset.pv);return}
+  const cba=e.target.closest(".cbadd"); if(cba){toggleCombo(cba.dataset.k,cba.dataset.n,cba.dataset.f,Number(cba.dataset.p));return}
   const cm=e.target.closest("a[data-cmode]"); if(cm){cmode=cm.dataset.cmode;renderCombos()}
   const ch=e.target.closest(".chip"); if(ch){ if(ch.dataset.k){cat=ch.dataset.k} else if(ch.dataset.w){who=ch.dataset.w} renderChips();renderGrid(); }
 });
@@ -626,13 +637,13 @@ function comboCard(c){
   const pct = Math.round((1-price/old)*100);
   const msg = pdf ? `Olá! Quero o ${c.n} em PDF (${brl(c.p)}).` : `Olá! Quero o ${c.n} IMPRESSO (${brl(c.pi)}). Pode me passar prazo e frete?`;
   const list = (pdf ? c.l : (c.lP||c.l)).map(x=>`<li>${x}</li>`).join("");
-  return `<div class="cb${pdf?"":" imp"}"><span class="fmt">${pdf?"PDF":"Impresso e encadernado"}</span><h3>${c.n}</h3><ul>${list}</ul><span class="save">Economize ${pct}%</span><div><div class="old">de ${brl(old)}</div><div class="price">${brl(price)}</div>${pdf?"":'<div class="fr">+ frete, calculado pelo seu CEP</div>'}</div><a class="btn btn-primary" href="${wa(msg)}" target="_blank" rel="noopener">Quero este combo</a></div>`;
+  return `<div class="cb${pdf?"":" imp"}"><span class="fmt">${pdf?"PDF":"Impresso e encadernado"}</span><h3>${c.n}</h3><ul>${list}</ul><span class="save">Economize ${pct}%</span><div><div class="old">de ${brl(old)}</div><div class="price">${brl(price)}</div>${pdf?"":'<div class="fr">+ frete, calculado pelo seu CEP</div>'}</div><button type="button" class="btn btn-primary cbadd" data-k="combo${COMBOS.indexOf(c)}:${pdf?"d":"i"}" data-n="${c.n}" data-f="${pdf?"d":"i"}" data-p="${price}" aria-pressed="${cart.has("combo"+COMBOS.indexOf(c)+":"+(pdf?"d":"i"))}">${cart.has("combo"+COMBOS.indexOf(c)+":"+(pdf?"d":"i"))?"✓ No carrinho":"Adicionar ao carrinho"}</button></div>`;
 }
 const full = {n:"Biblioteca Coração Aberto",ids:ALL,p:297.00,l:["Todos os 28 materiais do catálogo em PDF","As 3 versões do Journal de memórias (casal, mãe e noiva)","Planner digital nas versões digitar e caneta"]};
 function bigCard(){
   if(cmode==="pdf"){
     const old = sumOf(full.ids), pct = Math.round((1-full.p/old)*100);
-    return `<div class="cb big"><div><h3>${full.n}</h3><ul>${full.l.map(x=>`<li>${x}</li>`).join("")}</ul></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="save">Economize ${pct}%</span><div><div class="old">de ${brl(old)}</div><div class="price">${brl(full.p)}</div></div><a class="btn btn-primary" href="${wa(`Olá! Quero a Biblioteca Coração Aberto em PDF (${brl(full.p)}).`)}" target="_blank" rel="noopener">Quero a biblioteca</a></div></div>`;
+    return `<div class="cb big"><div><h3>${full.n}</h3><ul>${full.l.map(x=>`<li>${x}</li>`).join("")}</ul></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="save">Economize ${pct}%</span><div><div class="old">de ${brl(old)}</div><div class="price">${brl(full.p)}</div></div><button type="button" class="btn btn-primary cbadd" data-k="bib:d" data-n="Biblioteca Coração Aberto" data-f="d" data-p="${full.p}" aria-pressed="${cart.has("bib:d")}">${cart.has("bib:d")?"✓ No carrinho":"Adicionar ao carrinho"}</button></div></div>`;
   }
   return `<div class="cb big"><div><h3>Monte o seu combo impresso</h3><ul><li>Escolha 3 ou mais materiais do catálogo</li><li>Desconto maior para igrejas, células e eventos</li><li>Capa personalizada com nome, sob consulta</li></ul></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div><div class="old">orçamento sem compromisso</div><div class="price">Sob consulta</div></div><a class="btn btn-primary" href="${wa("Olá! Quero montar um combo impresso. Pode me passar um orçamento?")}" target="_blank" rel="noopener">Pedir orçamento</a></div></div>`;
 }
@@ -673,7 +684,7 @@ const KB = {
  pers:{q:"Faz material personalizado?",a:"Fazemos, caso a caso: capa com nome, versão para igreja e materiais sob medida. Conte o que você precisa no WhatsApp ou no direct do Instagram.",next:["igreja","atendente","pag"]},
  garantia:{q:"Tem garantia?",a:"Para o PDF, sim: se o arquivo não abrir ou vier com defeito, a gente corrige ou devolve o valor.",next:["pdf","pag","amostra"]},
  amostra:{q:"Tem amostra grátis?",a:`Tem. É um PDF com páginas de 4 materiais para você conhecer o estilo. ${link(wa("Olá! Quero a amostra grátis do Coração Aberto."),"Peça no WhatsApp")} e enviamos para você. Também dá para ver páginas de exemplo em cada cartão, no botão "Ver páginas de exemplo".`,next:["garantia","escolher","combos"]},
- pedido:{q:"Posso pedir vários materiais?",a:"Pode. Toque nos preços do PDF ou do impresso em cada material para montar o pedido. Uma barra no fim da tela mostra o total, e o botão dela envia a lista inteira em uma só mensagem no WhatsApp.",next:["pag","combos","frete"]},
+ pedido:{q:"Posso pedir vários materiais?",a:"Pode. Em cada material, toque em Adicionar ao carrinho no preço do PDF ou do impresso. Uma barra no fim da tela mostra o total. Ao abrir o carrinho, você revisa os itens e só depois finaliza no WhatsApp, com a lista inteira em uma só mensagem.",next:["pag","combos","frete"]},
  atendente:{q:"Falar com uma pessoa",a:`Claro! ${link(wa("Olá! Vim pelo chat da página e quero falar com uma pessoa."),"Chamar no WhatsApp")} ou mande um direct em ${link("https://instagram.com/"+CONFIG.instagram,"@"+CONFIG.instagram)}.`,next:["pdf","dig","combos"]}
 };
 const START = ["escolher","amostra","dig","pdf","pag","combos","pedido"];
