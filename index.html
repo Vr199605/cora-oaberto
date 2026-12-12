@@ -48,7 +48,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#topo">Coração <b>Aberto</b></a>
-    <nav aria-label="Seções"><a href="#produtos">Produtos</a><a href="#combos">Combos</a><a href="#impresso">Impresso</a><a href="#duvidas">Dúvidas</a></nav>
+    <nav aria-label="Seções"><a href="#quiz">Qual é o meu?</a><a href="#produtos">Produtos</a><a href="#combos">Combos</a><a href="#impresso">Impresso</a><a href="#duvidas">Dúvidas</a></nav>
     <a class="btn btn-primary" href="#produtos">Ver materiais</a>
   </div>
 </header>
@@ -64,12 +64,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .hero .proof{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;font-size:.78rem;letter-spacing:.06em;color:var(--ink-2);font-weight:500}
 .hero .proof span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:middle}
+.scene{position:relative}
+.scene img{width:100%;height:auto;border-radius:26px;box-shadow:0 40px 60px -30px rgba(91,74,63,.65);transform:rotate(1deg)}
 .stack{position:relative;height:470px}
 .stack img{position:absolute;width:44%;border-radius:6px;box-shadow:0 22px 40px -16px rgba(91,74,63,.55),0 2px 0 rgba(255,255,255,.6) inset;border:1px solid rgba(255,255,255,.7)}
 .stack .s1{left:2%;top:70px;transform:rotate(-8deg)}
 .stack .s2{left:28%;top:0;transform:rotate(3deg);z-index:2;width:48%}
 .stack .s3{right:0;top:96px;transform:rotate(9deg)}
-.badge{position:absolute;z-index:3;left:6%;bottom:6px;background:var(--paper);border:1px dashed var(--gold);border-radius:14px;padding:12px 18px;font-size:.78rem;line-height:1.35;box-shadow:0 14px 30px -18px rgba(91,74,63,.6);transform:rotate(-3deg)}
+.badge{position:absolute;z-index:3;left:-14px;bottom:-16px;background:var(--paper);border:1px dashed var(--gold);border-radius:14px;padding:12px 18px;font-size:.78rem;line-height:1.35;box-shadow:0 14px 30px -18px rgba(91,74,63,.6);transform:rotate(-3deg)}
 .badge b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--rose-d);font-weight:600}
 @media (max-width:860px){.hero{padding:44px 0 64px}.hero .wrap{grid-template-columns:1fr;gap:30px}.stack{height:360px}}
 </style>
@@ -82,15 +84,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
       <p class="lead">Devocionais, planners, journals e kits de versículos feitos para quem quer manter a rotina de oração e leitura sem complicação. Escolha o PDF e receba na hora, ou peça a versão impressa.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#produtos">Escolher meu material</a>
-        <a class="btn btn-ghost" href="#combos">Ver combos com desconto</a>
+        <a class="btn btn-ghost" href="#quiz">Descobrir o meu material</a>
         <a class="btn btn-ghost" data-wa="Olá! Quero a amostra grátis do Coração Aberto." href="#">Pedir amostra grátis</a>
       </div>
       <div class="proof"><span>Entrega por WhatsApp</span><span>PDF a partir de R$ 12,90</span><span>Impressão sob encomenda</span></div>
     </div>
-    <div class="stack" aria-hidden="true">
-      <img class="s1" src="img/devocional30.jpg" alt="">
-      <img class="s2" src="img/planner.jpg" alt="">
-      <img class="s3" src="img/jdev.jpg" alt="">
+    <div class="scene">
+      <img src="img/hero.jpg" alt="Planner digital no tablet, devocional aberto, xícara de café e marcador de Bíblia sobre uma mesa" width="1000" height="900">
       <div class="badge"><b>28 materiais</b>em PDF, uns também impressos</div>
     </div>
   </div>
@@ -116,6 +116,73 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
 </section>
 
 <style>
+.inside{background:linear-gradient(180deg,var(--sage-l),var(--cream))}
+.in-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:56px;align-items:start}
+@media (max-width:860px){.in-grid{grid-template-columns:1fr;gap:30px}}
+.in-img{position:relative;max-width:420px;border-radius:12px;box-shadow:0 40px 60px -30px rgba(91,74,63,.65);background:#fff}
+.in-img img{width:100%;height:auto;border-radius:12px;display:block}
+.in-hl{position:absolute;left:5%;width:90%;border:2px solid transparent;border-radius:10px;pointer-events:none;transition:.25s}
+.in-hl.on{border-color:var(--rose-d);background:rgba(216,167,160,.16)}
+.in-dot{position:absolute;width:32px;height:32px;border-radius:50%;border:0;background:var(--rose-d);color:#fff;font:700 .85rem var(--sans);cursor:pointer;box-shadow:0 8px 16px -6px rgba(120,70,55,.8);transform:translate(-50%,-50%)}
+.in-dot.on{background:#9a7b3f;outline:3px solid rgba(255,255,255,.9)}
+.in-list{list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:n}
+.in-list li button{width:100%;text-align:left;display:grid;grid-template-columns:36px 1fr;gap:4px 14px;align-items:start;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;font-family:var(--sans);color:var(--ink);transition:.2s}
+.in-list li button.on{border-color:var(--rose-d);box-shadow:0 18px 30px -22px rgba(91,74,63,.7)}
+.in-list .nn{grid-row:1/3;width:32px;height:32px;border-radius:50%;background:var(--sand);color:var(--rose-d);font:700 .85rem/32px var(--sans);text-align:center}
+.in-list button.on .nn{background:var(--rose-d);color:#fff}
+.in-list b{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:#5B4A3F}
+.in-list span.d{font-size:.88rem;color:var(--ink-2);line-height:1.5}
+.in-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.in-cta .prices{margin:0;min-width:200px}
+.quiz{background:var(--cream)}
+.qbox{max-width:820px;margin-inline:auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 34px 30px;box-shadow:0 30px 50px -36px rgba(91,74,63,.55)}
+@media (max-width:520px){.qbox{padding:24px 18px}}
+.qprog{display:flex;gap:6px;margin-bottom:20px}.qprog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.qprog i.on{background:var(--rose-d)}
+.qq{font-family:var(--serif);font-size:clamp(1.4rem,3vw,1.9rem);color:#5B4A3F;margin-bottom:18px;line-height:1.2}
+.qo{display:grid;gap:10px}
+.qo button{text-align:left;font:600 .95rem/1.3 var(--sans);padding:1rem 1.2rem;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.qo button:hover{border-color:var(--rose);background:var(--sand)}
+.qback{margin-top:16px;background:none;border:0;font:600 .78rem var(--sans);color:var(--ink-2);text-decoration:underline;cursor:pointer}
+.qres{display:grid;gap:16px}
+.qr{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff}
+@media (max-width:520px){.qr{grid-template-columns:96px 1fr;gap:12px}}
+.qr img{width:100%;aspect-ratio:14/15;object-fit:cover;border-radius:12px;background:var(--sand)}
+.qr h4{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:#5B4A3F;line-height:1.2}
+.qr p{font-size:.84rem;color:var(--ink-2);margin:4px 0 8px}
+.qr .why{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-d);font-weight:700;margin-bottom:2px}
+.qr .prices{grid-template-columns:minmax(0,220px);margin-top:6px}
+</style>
+<section class="sec inside" id="dentro">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Veja por dentro</div><h2>Uma página do Devocional, de perto</h2><p>Toque nos números para ver o que cada parte da página faz pelo seu dia.</p></div>
+    <div class="in-grid">
+      <div class="in-img" id="inimg">
+        <img src="img/inside.jpg" alt="Página do dia 17 do Devocional 30 dias com Deus, tema Gratidão" loading="lazy">
+        <span class="in-hl" data-in="1" style="top:8%;height:9%"></span><span class="in-hl" data-in="2" style="top:22.5%;height:17.5%"></span><span class="in-hl" data-in="3" style="top:42%;height:20%"></span><span class="in-hl" data-in="4" style="top:63%;height:16%"></span><span class="in-hl" data-in="5" style="top:80%;height:4.6%"></span>
+        <button class="in-dot" data-in="1" style="left:64%;top:13.4%" aria-label="Tema do dia">1</button><button class="in-dot" data-in="2" style="left:93%;top:31%" aria-label="Texto bíblico">2</button><button class="in-dot" data-in="3" style="left:93%;top:52%" aria-label="Reflexão">3</button><button class="in-dot" data-in="4" style="left:93%;top:71%" aria-label="Espaço para escrever">4</button><button class="in-dot" data-in="5" style="left:93%;top:82%" aria-label="Como estou hoje">5</button>
+      </div>
+      <div>
+        <ol class="in-list" id="inlist">
+          <li><button type="button" data-in="1" class="on"><span class="nn">1</span><b>Tema do dia</b><span class="d">Cada dia tem um tema, como Gratidão no dia 17, para você saber onde focar.</span></button></li>
+          <li><button type="button" data-in="2"><span class="nn">2</span><b>Texto bíblico</b><span class="d">O versículo do dia em destaque, com a referência, para ler com calma e guardar.</span></button></li>
+          <li><button type="button" data-in="3"><span class="nn">3</span><b>Reflexão</b><span class="d">Um texto curto e direto que liga o versículo à vida real.</span></button></li>
+          <li><button type="button" data-in="4"><span class="nn">4</span><b>O que Deus falou comigo hoje</b><span class="d">Linhas para escrever o que ficou no coração, à mão ou no tablet.</span></button></li>
+          <li><button type="button" data-in="5"><span class="nn">5</span><b>Como estou hoje</b><span class="d">Marque como você chegou ao devocional. Com o tempo, vira um registro da sua caminhada.</span></button></li>
+        </ol>
+        <div class="in-cta"><div class="prices one" id="inprice"></div><button type="button" class="pvb" data-pv="devocional30">Ver mais páginas</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec quiz" id="quiz">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Qual é o meu?</div><h2>Três perguntas e indicamos por onde começar</h2></div>
+    <div class="qbox" id="qbox"></div>
+  </div>
+</section>
+
+<style>
 .start{background:linear-gradient(180deg,var(--cream),var(--sand));padding-bottom:70px}
 .tagb{position:absolute;top:12px;left:12px;z-index:2;background:var(--rose-d);color:#fff;font:700 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:.5rem .7rem;border-radius:999px;box-shadow:0 6px 14px -6px rgba(120,70,55,.7)}
 .tagb.gold{background:#9a7b3f}
@@ -137,6 +204,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
       <h2>Não sabe por onde começar?</h2>
       <p>Estes são os caminhos mais simples para conhecer o Coração Aberto: um devocional, um kit para imprimir, uma oferta de entrada e uma amostra grátis.</p>
     </div>
+    <div class="fmtseg" role="group" aria-label="Formato dos preços"><span>Ver preços em:</span><button type="button" data-fmt="d" aria-pressed="true">PDF</button><button type="button" data-fmt="i" aria-pressed="false">Impresso</button></div>
     <div class="grid" id="startgrid"></div>
   </div>
 </section>
@@ -180,10 +248,26 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
       <h2>Escolha o que combina com a sua fase</h2>
       <p>Toque no preço do PDF ou do impresso para adicionar ao carrinho. Revise o carrinho e finalize tudo de uma vez no WhatsApp.</p>
     </div>
+    <div class="fmtseg" role="group" aria-label="Formato dos preços"><span>Ver preços em:</span><button type="button" data-fmt="d" aria-pressed="true">PDF</button><button type="button" data-fmt="i" aria-pressed="false">Impresso</button></div>
     <div class="whoq" id="whoq">Para quem é o material?</div>
     <div class="chips" id="who" role="group" aria-labelledby="whoq"></div>
     <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.band{background:#5B4A3F;color:#F6E6DF;padding:64px 0;text-align:center}
+.band .q{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3.6vw,2.6rem);color:#fff;max-width:26ch;margin:0 auto 34px;line-height:1.2}
+.band .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:760px;margin:0 auto}
+@media (max-width:560px){.band .nums{grid-template-columns:1fr}}
+.band .nums b{display:block;font-family:var(--serif);font-size:2.4rem;color:#F2C9BE;font-weight:600;line-height:1}
+.band .nums span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#E9D9CC}
+</style>
+<section class="band" aria-label="Destaques">
+  <div class="wrap">
+    <p class="q">Um tempo com Deus, todos os dias, sem complicação.</p>
+    <div class="nums"><div><b>28</b><span>materiais no catálogo</span></div><div><b>2</b><span>formatos: PDF e impresso</span></div><div><b>R$ 12,90</b><span>preço do primeiro PDF</span></div></div>
   </div>
 </section>
 
@@ -229,6 +313,43 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     </div>
     <div class="seg" id="seg" role="group" aria-label="Formato do combo"><button type="button" data-m="pdf" aria-pressed="true">Combos em PDF</button><button type="button" data-m="imp" aria-pressed="false">Combos impressos</button></div>
     <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<style>
+.calc{background:var(--cream)}
+.fmtseg{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 16px;margin:0 0 22px 0;flex-wrap:wrap}
+.fmtseg span{font:600 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-right:6px}
+.fmtseg button{font:600 .78rem/1 var(--sans);padding:.75rem 1.15rem;border-radius:999px;border:0;background:transparent;color:var(--ink-2);cursor:pointer}
+.fmtseg button[aria-pressed="true"]{background:var(--rose-d);color:#fff}
+.start .fmtseg{margin-top:-8px}
+.calc-grid{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr}}
+.fcg{margin-bottom:22px}
+.fcg h3{font-size:1.2rem;margin-bottom:10px}
+.fcl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (max-width:560px){.fcl{grid-template-columns:1fr}}
+.fci{display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:.86rem;line-height:1.3}
+.fci:has(input:checked){border-color:var(--rose-d);background:#FBEDE6}
+.fci.off{opacity:.45;cursor:not-allowed}
+.fci input{accent-color:var(--rose-d);width:18px;height:18px;flex:none}
+.fci .pp{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-sum{position:sticky;top:84px;background:var(--paper);border:1px dashed var(--gold);border-radius:20px;padding:24px}
+.fc-sum h3{font-size:1.35rem;margin-bottom:10px}
+.fc-sum .row{display:flex;justify-content:space-between;font-size:.9rem;padding:6px 0;color:var(--ink-2)}
+.fc-sum .row.t{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;color:var(--ink);font-weight:700;align-items:baseline}
+.fc-sum .row.t strong{font-family:var(--serif);font-size:1.9rem;color:var(--rose-d)}
+.fc-sum .tiers{font-size:.74rem;color:var(--ink-2);margin:10px 0 14px;line-height:1.6}
+.fc-sum .nx{font-size:.84rem;color:#3f5634;background:var(--sage-l);border-radius:10px;padding:.6rem .8rem;margin-bottom:14px}
+.fc-sum .btn{width:100%}
+.fc-sum .btn[disabled]{opacity:.5;cursor:not-allowed}
+.fc-sum .ok{font-size:.8rem;color:#3f5634;margin-top:8px;min-height:1.2em}
+</style>
+<section class="sec calc" id="monte">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Combo livre</div><h2>Monte o seu combo</h2><p>Marque 3 ou mais materiais e veja o desconto subir. Serve quando nenhum combo pronto combina com você.</p></div>
+    <div class="fmtseg" id="fcfmt" role="group" aria-label="Formato do combo livre"><span>Formato:</span><button type="button" data-ff="d" aria-pressed="true">PDF</button><button type="button" data-ff="i" aria-pressed="false">Impresso</button></div>
+    <div class="calc-grid"><div id="fclist"></div><aside class="fc-sum" id="fcsum" aria-live="polite"></aside></div>
   </div>
 </section>
 
@@ -424,11 +545,34 @@ body.has-cart footer{padding-bottom:110px}
 </div>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt">
   <div class="pv-box">
-    <div class="pv-h"><div><b id="pvt"></b><small id="pvs">Deslize para ver as páginas de exemplo</small></div><button class="pv-x" id="pvx" type="button" aria-label="Fechar">×</button></div>
-    <div class="pv-strip" id="pvstrip"></div>
-    <div class="pv-f"><p>Páginas de exemplo do PDF.</p><div class="prices" id="pvprices"></div></div>
+    <div class="pv-h"><div><b id="pvt"></b><small id="pvs">Toque na página para ampliar</small></div><button class="pv-x" id="pvx" type="button" aria-label="Fechar">×</button></div>
+    <div class="pv-mid"><button class="pv-nav l" id="pvprev" type="button" aria-label="Página anterior">‹</button><div class="pv-strip" id="pvstrip"></div><button class="pv-nav r" id="pvnext" type="button" aria-label="Próxima página">›</button></div>
+    <div class="pv-f"><p class="pv-c" id="pvc">1 de 4</p><div class="prices" id="pvprices"></div></div>
   </div>
 </div>
+<style>
+.card .cv.mk{padding:0;background:var(--sand)}
+.card .cv.mk .cvb{width:100%;cursor:zoom-in}
+.card .cv.mk .cvb img{width:100%;aspect-ratio:14/15;object-fit:cover;border-radius:0;box-shadow:none}
+.card .prices.one{grid-template-columns:1fr}
+.only{font-size:.72rem;color:var(--ink-2);margin-top:6px}
+.jwrap .jb{margin-bottom:54px}
+.jh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.jh h3{font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.jh p{font-size:.9rem;color:var(--ink-2);margin-top:4px}
+.jall{font:600 .78rem/1 var(--sans);letter-spacing:.06em;padding:.8rem 1.1rem;border-radius:999px;border:1.5px solid var(--rose);background:#fff;color:var(--rose-d);cursor:pointer}
+.jall:hover{background:var(--sand)}
+.pv-nav{position:absolute;top:50%;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,253,249,.95);box-shadow:0 8px 20px -8px rgba(60,40,30,.7);font-size:1.6rem;line-height:1;color:var(--rose-d);cursor:pointer;transform:translateY(-50%)}
+.pv-nav.l{left:14px}.pv-nav.r{right:14px}
+.pv-mid{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.pv-c{font:600 .78rem var(--sans);color:var(--ink-2);letter-spacing:.06em}
+.pv-strip img{cursor:zoom-in}
+.pv-strip.zoom{align-items:flex-start}
+.pv-strip.zoom img{height:auto;width:min(900px,170vw);max-width:none;cursor:zoom-out}
+.chint.sug{background:#FBEDE6;color:var(--ink)}
+.chint.warn{background:#FFF3D6;color:#6b5320}
+.chint .lnk{background:none;border:0;font:700 .8rem var(--sans);color:var(--rose-d);text-decoration:underline;cursor:pointer;padding:0}
+</style>
 <style>
 .chatfab{position:fixed;right:18px;bottom:18px;z-index:31;display:flex;align-items:center;gap:10px;background:var(--rose-d);color:#fff;border:0;cursor:pointer;font:600 .82rem/1 var(--sans);letter-spacing:.04em;padding:.95rem 1.2rem;border-radius:999px;box-shadow:0 14px 28px -10px rgba(120,70,55,.7)}
 .chatfab:hover{background:#9f6e60}
@@ -513,6 +657,14 @@ const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 /* total considerando as 3 versões do journal de memórias */
 const sumOf = ids => ids.reduce((s,id)=>s+byId[id].d*(id==="memorias"?3:1),0);
 
+const JOUR=[
+ {k:"orar",t:"Para orar todos os dias",d:"Devocionais, journals e cartões para o seu tempo diário com Deus.",ids:["devocional30","jdev","versiculos","gratidao","cartoes_oracao","jejum","respondidas","marcadores"]},
+ {k:"organizar",t:"Para organizar o ano",d:"Planners, leitura bíblica e acompanhamento de hábitos.",ids:["planner","digital","leitura","tracker","estudos","financas","mulheres","homens","jovens"]},
+ {k:"casal",t:"Para o casal e a família",d:"Devocionais, presentes e datas especiais para viver juntos.",ids:["casais","maes","memorias","aniv_casamento","advento","natal","pascoa"]},
+ {k:"igreja",t:"Para a célula e a igreja",d:"Estudos, planejamento e materiais prontos para o grupo.",ids:["celula","lideres","oracao_grupo","escola"]}
+];
+const COMP={devocional30:"versiculos",versiculos:"marcadores",marcadores:"versiculos",jdev:"gratidao",gratidao:"respondidas",jejum:"respondidas",respondidas:"cartoes_oracao",cartoes_oracao:"versiculos",planner:"leitura",digital:"leitura",leitura:"estudos",tracker:"planner",financas:"planner",estudos:"leitura",mulheres:"jdev",homens:"jdev",jovens:"devocional30",casais:"memorias",maes:"memorias",memorias:"aniv_casamento",aniv_casamento:"cartoes_oracao",advento:"natal",natal:"advento",pascoa:"advento",celula:"lideres",lideres:"celula",oracao_grupo:"celula",escola:"lideres"};
+let fmt = "d"; const jopen = new Set();
 let cat = "todos", who = "todos";
 const chips = document.getElementById("chips"), grid = document.getElementById("grid"), whoEl = document.getElementById("who"), startgrid = document.getElementById("startgrid");
 const cart = new Map();
@@ -526,26 +678,36 @@ function priceBtn(p,f){
   return `<button type="button" class="pr${f==="i"?" imp":""}" data-id="${p.id}" data-f="${f}" aria-pressed="${on}"><small>${f==="d"?"PDF":"Impresso"}</small><strong>${brl(priceOf(p,f))}</strong><em>${on?"✓ No carrinho":"Adicionar ao carrinho"}</em></button>`;
 }
 function card(p){
+  const f = (fmt==="i" && p.i) ? "i" : "d", only = fmt==="i" && !p.i;
   const cb = COMBOS.find(c=>c.ids.includes(p.id));
   let note = "";
   if(cb){const old=sumOf(cb.ids), pct=Math.round((1-cb.p/old)*100); note=`<a class="cbn" href="#combos" data-cmode="pdf">Está no ${cb.n}: economize ${pct}% →</a>`}
   const tg = TAGS[p.id];
   return `<article class="card">
-    <div class="cv">${tg?`<span class="tagb ${tg[1]}">${tg[0]}</span>`:""}<button type="button" class="cvb" data-pv="${p.id}" aria-label="Ver páginas de exemplo de ${p.n}"><img src="img/${p.id}.jpg" alt="Capa de ${p.n}" loading="lazy"></button></div>
+    <div class="cv mk">${tg?`<span class="tagb ${tg[1]}">${tg[0]}</span>`:""}<button type="button" class="cvb" data-pv="${p.id}" aria-label="Ver páginas de exemplo de ${p.n}"><img src="mk/${p.id}_${f}.jpg" alt="${f==="d"?"Capa de "+p.n+" em um tablet":"Capa de "+p.n+" impressa em caderno espiral"}" loading="lazy"></button></div>
     <div class="bd">
       <div class="meta">${p.pg}</div>
       <h3>${p.n}</h3>
       <p>${p.t}</p>
       <button type="button" class="pvb" data-pv="${p.id}">Ver páginas de exemplo</button>
       ${note}
-      <div class="prices${p.i?"":" one"}">${priceBtn(p,"d")}${p.i?priceBtn(p,"i"):""}</div>
+      <div class="prices one">${priceBtn(p,f)}</div>${only?'<div class="only">Este material é só digital (PDF).</div>':""}
     </div>
   </article>`;
 }
 function renderGrid(){
-  const list = P.filter(p=>(cat==="todos"||p.c===cat)&&(who==="todos"||p.w.includes(who)));
-  grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Nenhum material nessa combinação. Escolha "Todos" em um dos filtros.</div>`;
+  const filtered = cat!=="todos"||who!=="todos";
+  if(!filtered){
+    grid.className="jwrap";
+    grid.innerHTML = JOUR.map(j=>{const open=jopen.has(j.k), ids=open?j.ids:j.ids.slice(0,4);
+      return `<div class="jb"><div class="jh"><div><h3>${j.t}</h3><p>${j.d}</p></div>${j.ids.length>4?`<button type="button" class="jall" data-j="${j.k}" aria-expanded="${open}">${open?"Mostrar menos":`Ver todos (${j.ids.length})`}</button>`:""}</div><div class="grid">${ids.map(id=>card(byId[id])).join("")}</div></div>`}).join("");
+  } else {
+    grid.className="grid";
+    const list = P.filter(p=>(cat==="todos"||p.c===cat)&&(who==="todos"||p.w.includes(who)));
+    grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Nenhum material nessa combinação. Escolha "Todos" em um dos filtros.</div>`;
+  }
 }
+function syncFmt(){document.querySelectorAll("[data-fmt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fmt===fmt))}
 function renderStart(){
   const sample = `<article class="card sample"><div class="cv samp"><span class="tagb sage" style="position:absolute">Grátis</span><div><span>Coração Aberto</span><b>Amostra <em>grátis</em></b><span>7 páginas</span></div></div><div class="bd"><div class="meta">PDF · A5</div><h3>Amostra de 4 materiais</h3><p>Páginas do Devocional, do Planner, do Kit de versículos e dos Marcadores, para você conhecer antes de comprar.</p><a class="btn btn-primary" href="${wa("Olá! Quero a amostra grátis do Coração Aberto.")}" target="_blank" rel="noopener">Quero a amostra grátis</a></div></article>`;
   startgrid.innerHTML = ["devocional30","versiculos","marcadores"].map(id=>card(byId[id])).join("") + sample;
@@ -577,12 +739,21 @@ function cartHints(){
   });
   return out;
 }
+function cartExtras(){
+  let out="";
+  [...cart.keys()].filter(k=>k.startsWith("combo")).forEach(k=>{const ci=Number(k.slice(5).split(":")[0]), f=k.split(":")[1], c=COMBOS[ci]; const ids=f==="d"?c.ids:(c.idsP||c.ids);
+    ids.forEach(id=>{if(cart.has(id+":"+f))out+=`<div class="chint warn">${byId[id].n} já está no ${c.n}. <button type="button" class="cadd lnk" data-id="${id}" data-f="${f}">Remover avulso</button></div>`})});
+  const seen=new Set(), sug=[];
+  cart.forEach(v=>{if(!v.id)return; const cid=COMP[v.id]; if(!cid||seen.has(cid))return; seen.add(cid); if(cart.has(cid+":d")||cart.has(cid+":i"))return; const q=byId[cid]; sug.push([q,(v.f==="i"&&q.i)?"i":"d"])});
+  sug.slice(0,2).forEach(([q,f])=>{out+=`<div class="chint sug">Combina bem com <b>${q.n}</b>. <button type="button" class="cadd lnk" data-id="${q.id}" data-f="${f}">Adicionar ${f==="d"?"PDF":"impresso"} (+${brl(priceOf(q,f))})</button></div>`});
+  return out;
+}
 function renderCart(){
   const n=cart.size; let total=0; cart.forEach(v=>total+=v.price);
   cartBar.hidden = n===0; document.body.classList.toggle("has-cart",n>0);
   document.getElementById("cartN").textContent=n; document.getElementById("cartT").textContent=brl(total);
   const items=[...cart.entries()].map(([k,v])=>`<div class="ci"><div><span class="f">${v.f==="d"?"PDF":"Impresso"}</span>${v.name}</div><div><strong>${brl(v.price)}</strong><button type="button" data-rm="${k}" aria-label="Remover ${v.name}">×</button></div></div>`).join("");
-  const hints=cartHints().map(h=>`<div class="chint">${h}</div>`).join("");
+  const hints=cartHints().map(h=>`<div class="chint">${h}</div>`).join("")+cartExtras();
   const note = [...cart.values()].some(v=>v.f==="i") ? `<div class="cnote">Impressos: o frete é calculado pelo seu CEP e combinado no WhatsApp.</div>` : "";
   cartSheet.innerHTML = `<div class="ctitle">Seu carrinho</div>`+items+hints+note+`<div class="ctot"><span>Total</span><strong>${brl(total)}</strong></div><div class="cact"><button type="button" class="cclear" id="cclear">Limpar carrinho</button><span><button type="button" class="btn btn-ghost" id="ckeep">Continuar escolhendo</button> <a class="btn btn-primary" id="cartSend" href="${wa(cartMsg(total))}" target="_blank" rel="noopener">Finalizar no WhatsApp</a></span></div>`;
   if(n===0){cartSheet.hidden=true;cartToggle.setAttribute("aria-expanded","false")}
@@ -600,20 +771,33 @@ cartSheet.addEventListener("click",e=>{
 });
 /* pré-visualização */
 const pvEl=document.getElementById("pv"); let pvFrom=null;
+const pvStrip=document.getElementById("pvstrip");
+let pvN=0, pvI=0;
+function pvGo(i){i=Math.max(0,Math.min(pvN-1,i)); const el=pvStrip.children[i]; if(el)el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"}); pvI=i; pvCount()}
+function pvCount(){document.getElementById("pvc").textContent=`${pvI+1} de ${pvN}`}
 function openPV(id){
-  const p=byId[id]; pvFrom=document.activeElement;
+  const p=byId[id]; pvFrom=document.activeElement; pvN=PV[id]; pvI=0;
   document.getElementById("pvt").textContent=p.n;
-  document.getElementById("pvstrip").innerHTML=Array.from({length:PV[id]},(_,i)=>`<img src="img/prev/${id}_${i+1}.jpg" alt="Página de exemplo ${i+1} de ${p.n}" loading="lazy">`).join("");
+  pvStrip.classList.remove("zoom");
+  pvStrip.innerHTML=Array.from({length:PV[id]},(_,i)=>`<img src="img/prev/${id}_${i+1}.jpg" alt="Página de exemplo ${i+1} de ${p.n}" loading="lazy">`).join("");
   document.getElementById("pvprices").innerHTML=priceBtn(p,"d")+(p.i?priceBtn(p,"i"):"");
   document.getElementById("pvprices").className="prices"+(p.i?"":" one");
-  pvEl.hidden=false; document.getElementById("pvx").focus();
+  pvCount(); pvEl.hidden=false; pvStrip.scrollLeft=0; document.getElementById("pvx").focus();
 }
 function closePV(){pvEl.hidden=true; if(pvFrom)pvFrom.focus()}
+document.getElementById("pvprev").addEventListener("click",()=>pvGo(pvI-1));
+document.getElementById("pvnext").addEventListener("click",()=>pvGo(pvI+1));
+pvStrip.addEventListener("click",e=>{if(e.target.tagName==="IMG")pvStrip.classList.toggle("zoom")});
+pvStrip.addEventListener("scroll",()=>{const r=pvStrip.getBoundingClientRect(), mid=r.left+r.width/2; let best=0,bd=1e9; [...pvStrip.children].forEach((c,i)=>{const b=c.getBoundingClientRect(), d=Math.abs(b.left+b.width/2-mid); if(d<bd){bd=d;best=i}}); if(best!==pvI){pvI=best;pvCount()}});
+document.addEventListener("keydown",e=>{if(pvEl.hidden)return; if(e.key==="ArrowRight")pvGo(pvI+1); if(e.key==="ArrowLeft")pvGo(pvI-1)});
 document.getElementById("pvx").addEventListener("click",closePV);
 pvEl.addEventListener("click",e=>{if(e.target===pvEl)closePV()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pvEl.hidden)closePV()});
 document.addEventListener("click",e=>{
   const pr=e.target.closest(".pr[data-id]"); if(pr){toggleItem(pr.dataset.id,pr.dataset.f);return}
+  const ca=e.target.closest(".cadd"); if(ca){toggleItem(ca.dataset.id,ca.dataset.f);return}
+  const fb=e.target.closest("[data-fmt]"); if(fb){fmt=fb.dataset.fmt;syncFmt();renderGrid();renderStart();return}
+  const ja=e.target.closest(".jall"); if(ja){const k=ja.dataset.j; jopen.has(k)?jopen.delete(k):jopen.add(k); renderGrid(); return}
   const pvb=e.target.closest("[data-pv]"); if(pvb){openPV(pvb.dataset.pv);return}
   const cba=e.target.closest(".cbadd"); if(cba){toggleCombo(cba.dataset.k,cba.dataset.n,cba.dataset.f,Number(cba.dataset.p));return}
   const cm=e.target.closest("a[data-cmode]"); if(cm){cmode=cm.dataset.cmode;renderCombos()}
@@ -658,6 +842,76 @@ document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.tar
 document.querySelectorAll("[data-ig]").forEach(a=>{a.href=`https://instagram.com/${CONFIG.instagram}`;a.target="_blank";a.rel="noopener"});
 
 renderChips();renderGrid();renderStart();
+
+/* ===== Veja por dentro ===== */
+const inEl=document.getElementById("dentro");
+function setIn(n){inEl.querySelectorAll("[data-in]").forEach(e=>e.classList.toggle("on",e.dataset.in===String(n)))}
+inEl.addEventListener("click",e=>{const t=e.target.closest("[data-in]"); if(t)setIn(t.dataset.in)});
+inEl.addEventListener("mouseover",e=>{const t=e.target.closest(".in-dot,#inlist [data-in]"); if(t)setIn(t.dataset.in)});
+setIn(1);
+function renderInPrice(){const p=byId.devocional30;document.getElementById("inprice").innerHTML=priceBtn(p,"d")}
+/* ===== Quiz ===== */
+const QZ=[
+ {q:"Para quem é o material?",o:[["eu","Para mim"],["casal","Para mim e meu cônjuge ou noivo(a)"],["familia","Para minha família"],["celula","Para minha célula ou igreja"]]},
+ {q:"Quanto tempo você consegue dedicar por vez?",o:[["5","5 a 10 minutos"],["15","15 a 20 minutos"],["30","30 minutos ou mais"]]},
+ {q:"Como você prefere usar?",o:[["tablet","PDF no tablet ou celular"],["casa","PDF para imprimir em casa"],["papel","Impresso e encadernado"]]}
+];
+const TIME={devocional30:["5","15"],jdev:["15","30"],gratidao:["5","15"],jejum:["15","30"],respondidas:["5","15"],versiculos:["5"],marcadores:["5"],cartoes_oracao:["5","15"],planner:["15","30"],digital:["15","30"],leitura:["15","30"],tracker:["5"],financas:["15","30"],estudos:["30"],mulheres:["15"],homens:["15"],jovens:["15"],casais:["15"],maes:["15"],memorias:["15","30"],aniv_casamento:["5"],advento:["15"],natal:["5"],pascoa:["15"],celula:["30"],lideres:["30"],oracao_grupo:["15","30"],escola:["30"]};
+const WL=Object.fromEntries(QZ[0].o), TL=Object.fromEntries(QZ[1].o);
+let qs={a:[]};
+function quizPicks(){
+  const [w,t,fm]=qs.a;
+  const sc=p=>(p.w.includes(w)?4:0)+((TIME[p.id]||[]).includes(t)?2:0)+(fm==="tablet"&&p.id==="digital"?2:0)+(w==="eu"&&p.w.length===1?1:0);
+  return P.filter(p=>fm!=="papel"||p.i).map(p=>[sc(p),p]).sort((a,b)=>b[0]-a[0]).filter(x=>x[0]>0).slice(0,3).map(x=>x[1]);
+}
+function renderQuiz(){
+  const box=document.getElementById("qbox"), n=qs.a.length;
+  if(n<QZ.length){
+    const q=QZ[n];
+    box.innerHTML=`<div class="qprog" aria-hidden="true">${QZ.map((_,i)=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><div class="eyebrow">Pergunta ${n+1} de ${QZ.length}</div><h3 class="qq">${q.q}</h3><div class="qo">${q.o.map(([k,l])=>`<button type="button" data-qa="${k}">${l}</button>`).join("")}</div>${n>0?'<button type="button" class="qback" data-qback>Voltar</button>':""}`;
+  } else {
+    const f=qs.a[2]==="papel"?"i":"d", picks=quizPicks();
+    box.innerHTML=`<div class="qprog" aria-hidden="true">${QZ.map(()=>`<i class="on"></i>`).join("")}</div><div class="eyebrow">Para você</div><h3 class="qq">Estes combinam com o que você respondeu</h3><div class="qres">${picks.map(p=>`<div class="qr"><img src="mk/${p.id}_${f}.jpg" alt="${p.n}" loading="lazy"><div><div class="why">${WL[qs.a[0]]} · ${TL[qs.a[1]]}</div><h4>${p.n}</h4><p>${p.t}</p><div class="prices one">${priceBtn(p,f)}</div><button type="button" class="pvb" data-pv="${p.id}" style="margin-top:8px">Ver páginas de exemplo</button></div></div>`).join("")}</div><div style="margin-top:18px;display:flex;gap:14px;flex-wrap:wrap"><button type="button" class="btn btn-ghost" data-qreset>Refazer o quiz</button><a class="btn btn-ghost" href="#produtos">Ver o catálogo completo</a></div>`;
+  }
+}
+document.getElementById("qbox").addEventListener("click",e=>{
+  const a=e.target.closest("[data-qa]"); if(a){qs.a.push(a.dataset.qa);renderQuiz();return}
+  if(e.target.closest("[data-qback]")){qs.a.pop();renderQuiz();return}
+  if(e.target.closest("[data-qreset]")){qs.a=[];renderQuiz()}
+});
+/* ===== Combo livre ===== */
+const TIERS={d:[[3,10],[5,15],[8,20]],i:[[3,8],[5,12],[8,15]]};
+let ff="d"; const fsel=new Set();
+const fcPct=n=>{let r=0;TIERS[ff].forEach(([m,p])=>{if(n>=m)r=p});return r};
+function renderCalcList(){
+  document.getElementById("fclist").innerHTML=JOUR.map(j=>`<div class="fcg"><h3>${j.t}</h3><div class="fcl">${j.ids.map(id=>{const p=byId[id];return `<label class="fci" data-fc="${id}"><input type="checkbox" value="${id}"><span>${p.n}${id==="memorias"?" <small>(versão a combinar)</small>":""}</span><span class="pp"></span></label>`}).join("")}</div></div>`).join("");
+}
+function updateCalc(){
+  document.querySelectorAll("#fcfmt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ff===ff));
+  document.querySelectorAll(".fci").forEach(l=>{const p=byId[l.dataset.fc], off=ff==="i"&&!p.i, inp=l.querySelector("input");
+    if(off)fsel.delete(p.id); inp.disabled=off; inp.checked=fsel.has(p.id); l.classList.toggle("off",off);
+    l.querySelector(".pp").textContent=off?"só PDF":brl(priceOf(p,ff));});
+  const items=[...fsel].map(id=>byId[id]), n=items.length, sub=items.reduce((a,p)=>a+priceOf(p,ff),0), pct=fcPct(n), total=Math.round(sub*(1-pct/100)*100)/100;
+  const next=TIERS[ff].find(([m])=>m>n);
+  document.getElementById("fcsum").innerHTML=`<h3>Seu combo ${ff==="d"?"em PDF":"impresso"}</h3>
+   <div class="row"><span>${n} ${n===1?"material":"materiais"}</span><span>${brl(sub)}</span></div>
+   <div class="row"><span>Desconto${pct?` (${pct}%)`:""}</span><span>${pct?"− "+brl(sub-total):"R$ 0,00"}</span></div>
+   <div class="row t"><span>Total</span><strong>${brl(total)}</strong></div>
+   <div class="tiers">${TIERS[ff].map(([m,p])=>`${m}+ materiais: ${p}%`).join(" · ")}</div>
+   ${next?`<div class="nx">${n<3?`Escolha pelo menos 3 materiais para ganhar desconto.`:`Adicione mais ${next[0]-n} ${next[0]-n===1?"material":"materiais"} e o desconto vai para ${next[1]}%.`}</div>`:`<div class="nx">Desconto máximo atingido.</div>`}
+   <button type="button" class="btn btn-primary" id="fcAdd" ${n<3?"disabled":""}>Adicionar ao carrinho</button><div class="ok" id="fcOk"></div>${ff==="i"?'<div class="tiers">Impressos: frete à parte.</div>':""}`;
+}
+document.getElementById("monte").addEventListener("change",e=>{const i=e.target.closest(".fci input"); if(!i)return; i.checked?fsel.add(i.value):fsel.delete(i.value); updateCalc()});
+document.getElementById("monte").addEventListener("click",e=>{
+  const b=e.target.closest("[data-ff]"); if(b){ff=b.dataset.ff;updateCalc();return}
+  if(e.target.id==="fcAdd"){
+    const items=[...fsel].map(id=>byId[id]), n=items.length; if(n<3)return;
+    const sub=items.reduce((a,p)=>a+priceOf(p,ff),0), total=Math.round(sub*(1-fcPct(n)/100)*100)/100;
+    const key="free:"+ff; cart.set(key,{f:ff,name:`Combo livre (${n} materiais): ${items.map(p=>p.n+(p.id==="memorias"?" [versão a combinar]":"")).join(", ")}`,price:total}); renderCart();
+    document.getElementById("fcOk").textContent="Adicionado ao carrinho. Veja no rodapé da página.";
+  }
+});
+renderCalcList(); updateCalc(); renderQuiz(); renderInPrice();
 
 /* ===== Chat de dúvidas ===== */
 const $ = id => document.getElementById(id);
