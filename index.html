@@ -83,6 +83,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
       <div class="cta">
         <a class="btn btn-primary" href="#produtos">Escolher meu material</a>
         <a class="btn btn-ghost" href="#combos">Ver combos com desconto</a>
+        <a class="btn btn-ghost" data-wa="Olá! Quero a amostra grátis do Coração Aberto." href="#">Pedir amostra grátis</a>
       </div>
       <div class="proof"><span>Entrega por WhatsApp</span><span>PDF a partir de R$ 12,90</span><span>Impressão sob encomenda</span></div>
     </div>
@@ -111,6 +112,32 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     <div class="i"><h3>Imprima quando quiser</h3><p>Use no tablet com caneta ou imprima em casa quantas vezes precisar, para uso pessoal.</p></div>
     <div class="i"><h3>Versão impressa</h3><p>Prefere papel? Os materiais principais saem encadernados, sob encomenda.</p></div>
     <div class="i"><h3>Suporte humano</h3><p>Dúvidas sobre qual material escolher? Respondemos no WhatsApp e no direct.</p></div>
+  </div>
+</section>
+
+<style>
+.start{background:linear-gradient(180deg,var(--cream),var(--sand));padding-bottom:70px}
+.tagb{position:absolute;top:12px;left:12px;z-index:2;background:var(--rose-d);color:#fff;font:700 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:.5rem .7rem;border-radius:999px;box-shadow:0 6px 14px -6px rgba(120,70,55,.7)}
+.tagb.gold{background:#9a7b3f}
+.tagb.sage{background:#5B7A4C}
+.card .cv{position:relative}
+.cv .cvb{display:block;width:78%;padding:0;border:0;background:none;cursor:zoom-in}
+.cv .cvb img{width:100%}
+.sample .cv.samp{align-items:flex-end;padding:22px 22px 0}
+.sample .cv.samp div{width:78%;aspect-ratio:1/1.42;border-bottom:0;border-radius:6px 6px 0 0;background:var(--paper);border:1px dashed var(--gold);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;box-shadow:0 -2px 18px -6px rgba(91,74,63,.35)}
+.sample .samp b{font-family:var(--serif);font-size:1.5rem;color:#5B4A3F;line-height:1.1;font-weight:500}
+.sample .samp b em{color:var(--rose-d);font-weight:400}
+.sample .samp span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-d);font-weight:700}
+.sample .btn{margin-top:8px;padding:.85rem 1rem;font-size:.78rem}
+</style>
+<section class="sec start" id="comece">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Comece por aqui</div>
+      <h2>Não sabe por onde começar?</h2>
+      <p>Estes são os caminhos mais simples para conhecer o Coração Aberto: um devocional, um kit para imprimir, uma oferta de entrada e uma amostra grátis.</p>
+    </div>
+    <div class="grid" id="startgrid"></div>
   </div>
 </section>
 
@@ -151,8 +178,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     <div class="head">
       <div class="eyebrow">Catálogo</div>
       <h2>Escolha o que combina com a sua fase</h2>
-      <p>Cada material mostra o preço do PDF e, quando existe, o da versão impressa. Toque em um preço para pedir direto no WhatsApp.</p>
+      <p>Toque no preço do PDF ou do impresso para montar o seu pedido. No fim, um botão envia tudo de uma vez no WhatsApp.</p>
     </div>
+    <div class="whoq" id="whoq">Para quem é o material?</div>
+    <div class="chips" id="who" role="group" aria-labelledby="whoq"></div>
     <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -253,6 +282,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
 </section>
 
 <style>
+.guar{margin-top:36px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:var(--sage-l);border:1px solid #cdd9c0;border-radius:16px;padding:18px 22px}
+.guar b{font-family:var(--serif);font-size:1.15rem;color:#4F6642;font-weight:600}
+.guar span{font-size:.92rem;color:var(--ink-2)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 .step{position:relative;padding-top:58px}
@@ -264,10 +296,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
   <div class="wrap">
     <div class="head"><div class="eyebrow">Como comprar</div><h2>Três passos, sem cadastro</h2></div>
     <div class="steps">
-      <div class="step"><h3>Escolha o material</h3><p>Toque no preço do PDF ou do impresso. O WhatsApp abre com a mensagem pronta.</p></div>
+      <div class="step"><h3>Escolha o material</h3><p>Toque nos preços para montar o pedido. Um botão envia a lista inteira de uma vez no WhatsApp.</p></div>
       <div class="step"><h3>Pague por Pix ou dinheiro</h3><p>Você recebe o valor e a chave Pix. O PDF é pago por Pix. Dinheiro vale para o impresso, na retirada ou entrega combinada.</p></div>
       <div class="step"><h3>Receba e comece</h3><p>O PDF chega logo após a confirmação. O impresso segue para produção e envio.</p></div>
     </div>
+    <div class="guar"><b>Garantia do PDF</b><span>Se o arquivo não abrir ou vier com defeito, corrigimos ou devolvemos o valor.</span></div>
   </div>
 </section>
 
@@ -287,6 +320,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     <details><summary>Como recebo o PDF?</summary><p>Depois da confirmação do pagamento, o arquivo é enviado pelo WhatsApp (ou por e-mail, se você preferir). Você baixa e guarda no celular, no computador ou no tablet.</p></details>
     <details><summary>Qual a diferença entre as versões Digitar e Caneta do Planner Digital?</summary><p>A versão Digitar tem campos preenchíveis para escrever com o teclado. A versão Caneta é pensada para escrever à mão no tablet, em aplicativos de anotação. As duas têm links clicáveis entre as páginas.</p></details>
     <details><summary>Posso imprimir quantas vezes quiser?</summary><p>Sim, para uso pessoal e da sua família. Os materiais para células e igrejas podem ser usados no seu grupo. Não é permitido revender, repassar o arquivo ou compartilhá-lo em grupos.</p></details>
+    <details><summary>Existe garantia?</summary><p>Existe para o PDF: se o arquivo não abrir ou vier com defeito, corrigimos ou devolvemos o valor.</p></details>
+    <details><summary>Tem amostra grátis?</summary><p>Tem. É um PDF com páginas de quatro materiais, para você conhecer o estilo antes de comprar. Peça pelo WhatsApp e enviamos.</p></details>
     <details><summary>Como funciona o impresso?</summary><p>O material é impresso colorido, com capa, e encadernado em espiral depois do seu pedido. Combinamos prazo e frete pelo WhatsApp. Nem todos os produtos têm versão impressa: os que têm mostram o preço no cartão.</p></details>
     <details><summary>Existe desconto para igrejas, células ou revendedores?</summary><p>Para encomendas de várias unidades, chame no WhatsApp para receber uma proposta. Revenda do arquivo digital não é permitida.</p></details>
     <details><summary>Posso pedir um material personalizado?</summary><p>Sim. Capas com nome, versões para igrejas e materiais sob medida são combinados caso a caso. Conte o que você precisa no direct ou no WhatsApp.</p></details>
@@ -328,6 +363,66 @@ footer a{color:#F2C9BE}
 </style>
 <a class="fab" data-wa="Olá! Vim pela página e quero tirar uma dúvida." href="#" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg><span>Falar no WhatsApp</span></a>
 
+<style>
+.whoq{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rose-d);margin-bottom:12px}
+#who{margin-bottom:14px}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--ink-2);background:var(--paper);border:1px dashed var(--line);border-radius:14px}
+.pr em{font-style:normal;font-size:.64rem;letter-spacing:.06em;color:var(--ink-2);font-weight:500}
+.pr[aria-pressed="true"]{background:var(--rose-d);border-color:var(--rose-d);color:#fff}
+.pr[aria-pressed="true"] small,.pr[aria-pressed="true"] em{color:#fff}
+.pr.imp[aria-pressed="true"]{background:#9a7b3f;border-color:#9a7b3f}
+.pvb{align-self:flex-start;background:none;border:0;padding:2px 0;font:600 .74rem/1.2 var(--sans);letter-spacing:.04em;color:var(--rose-d);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cbn{font-size:.72rem;line-height:1.35;color:#4F6642;background:var(--sage-l);border-radius:8px;padding:.45rem .6rem;text-decoration:none;font-weight:600}
+.cbn:hover{background:#dbe5cf}
+.pv{position:fixed;inset:0;z-index:60;background:rgba(60,40,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pv[hidden]{display:none}
+.pv-box{background:var(--cream);border-radius:20px;width:min(900px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 80px -30px rgba(40,25,15,.7)}
+.pv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.pv-h b{font-family:var(--serif);font-size:1.25rem;font-weight:500;color:#5B4A3F}
+.pv-h small{display:block;font-size:.72rem;color:var(--ink-2)}
+.pv-x{background:none;border:0;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--ink-2);padding:2px 10px;border-radius:8px}
+.pv-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px;background:var(--sand);flex:1;min-height:0;align-items:center}
+.pv-strip img{height:min(58dvh,520px);width:auto;max-width:82vw;flex:none;scroll-snap-align:center;border-radius:6px;box-shadow:0 14px 30px -14px rgba(60,40,30,.6);background:#fff}
+.pv-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px}
+.pv-f .prices{margin:0;min-width:260px;flex:1;max-width:420px}
+.pv-f p{font-size:.78rem;color:var(--ink-2)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -14px 30px -18px rgba(60,40,30,.55)}
+.cartbar[hidden]{display:none}
+.cart-row{display:flex;align-items:center;gap:12px;justify-content:space-between;width:min(1120px,100% - 24px);margin-inline:auto;padding:10px 0}
+.cart-tg{display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font:600 .86rem var(--sans);color:var(--ink);text-align:left;padding:6px 8px;border-radius:10px}
+.cart-tg .n{background:var(--rose-d);color:#fff;border-radius:999px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.cart-tg .t{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--rose-d);font-variant-numeric:tabular-nums}
+.cart-tg .v{font-size:.72rem;color:var(--ink-2);text-decoration:underline}
+.cart-sheet{width:min(1120px,100% - 24px);margin-inline:auto;max-height:46dvh;overflow-y:auto;padding:12px 0 4px;border-bottom:1px solid var(--line)}
+.cart-sheet[hidden]{display:none}
+.ci{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.ci span.f{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--rose-d);margin-right:8px}
+.ci strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ci button{background:none;border:0;color:var(--ink-2);font-size:1.3rem;cursor:pointer;padding:0 8px;line-height:1}
+.chint{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--sage-l);font-size:.8rem;color:#3f5634;line-height:1.5}
+.chint a{font-weight:700;color:#3f5634}
+.cnote{font-size:.74rem;color:var(--ink-2);margin:8px 0 6px}
+.cclear{background:none;border:0;font:600 .74rem var(--sans);color:var(--ink-2);text-decoration:underline;cursor:pointer;margin-bottom:8px}
+.cart-row .btn{padding:.9rem 1.2rem;font-size:.8rem;white-space:nowrap}
+body.has-cart .fab{bottom:150px}
+body.has-cart .chatfab{bottom:86px}
+body.has-cart footer{padding-bottom:110px}
+@media (max-width:520px){.cart-tg .v{display:none}.cart-row .btn{padding:.85rem 1rem}}
+</style>
+<div class="cartbar" id="cartbar" hidden>
+  <div class="cart-sheet" id="cartsheet" hidden></div>
+  <div class="cart-row">
+    <button class="cart-tg" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartsheet"><span class="n" id="cartN">0</span><span class="t" id="cartT">R$ 0,00</span><span class="v">ver pedido</span></button>
+    <a class="btn btn-primary" id="cartSend" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+  </div>
+</div>
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt">
+  <div class="pv-box">
+    <div class="pv-h"><div><b id="pvt"></b><small id="pvs">Deslize para ver as páginas de exemplo</small></div><button class="pv-x" id="pvx" type="button" aria-label="Fechar">×</button></div>
+    <div class="pv-strip" id="pvstrip"></div>
+    <div class="pv-f"><p>Páginas de exemplo do PDF.</p><div class="prices" id="pvprices"></div></div>
+  </div>
+</div>
 <style>
 .chatfab{position:fixed;right:18px;bottom:18px;z-index:31;display:flex;align-items:center;gap:10px;background:var(--rose-d);color:#fff;border:0;cursor:pointer;font:600 .82rem/1 var(--sans);letter-spacing:.04em;padding:.95rem 1.2rem;border-radius:999px;box-shadow:0 14px 28px -10px rgba(120,70,55,.7)}
 .chatfab:hover{background:#9f6e60}
@@ -403,33 +498,116 @@ const P = [
  {id:"oracao_grupo",c:"igreja",n:"Livreto de oração em grupo",t:"Um roteiro por semana, durante 12 semanas.",pg:"27 páginas · A5",d:24.90,i:59.90},
  {id:"escola",c:"igreja",n:"Escola dominical infantil",t:"8 histórias para colorir, jogo da memória, quiz e certificado.",pg:"14 páginas · A4",d:34.90,i:69.90}
 ];
+const WHO = {devocional30:["eu"],maes:["eu","familia"],casais:["casal"],advento:["familia"],natal:["familia"],pascoa:["familia"],planner:["eu"],digital:["eu"],jdev:["eu"],memorias:["casal","familia"],gratidao:["eu"],jejum:["eu"],respondidas:["eu"],financas:["eu","familia"],estudos:["eu","celula"],leitura:["eu"],mulheres:["eu"],homens:["eu"],jovens:["eu"],tracker:["eu"],versiculos:["eu","familia"],marcadores:["eu"],cartoes_oracao:["eu","familia"],aniv_casamento:["casal","familia"],celula:["celula"],lideres:["celula"],oracao_grupo:["celula"],escola:["celula","familia"]};
+P.forEach(p=>p.w=WHO[p.id]||[]);
+const WHOS=[["todos","Todos"],["eu","Para mim"],["casal","Para o casal"],["familia","Para minha família"],["celula","Para célula ou igreja"]];
+const TAGS = {devocional30:["Comece por aqui",""],versiculos:["Comece por aqui",""],marcadores:["Oferta de entrada","gold"]};
+const PV = {"devocional30": 4, "maes": 4, "casais": 4, "advento": 4, "natal": 3, "pascoa": 4, "planner": 4, "digital": 4, "jdev": 4, "memorias": 4, "gratidao": 4, "jejum": 4, "respondidas": 4, "financas": 4, "estudos": 4, "leitura": 4, "mulheres": 4, "homens": 4, "jovens": 4, "tracker": 4, "versiculos": 3, "marcadores": 4, "cartoes_oracao": 4, "aniv_casamento": 4, "celula": 4, "lideres": 4, "escola": 4, "oracao_grupo": 4};
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 /* total considerando as 3 versões do journal de memórias */
 const sumOf = ids => ids.reduce((s,id)=>s+byId[id].d*(id==="memorias"?3:1),0);
 
-let cat = "todos";
-const chips = document.getElementById("chips"), grid = document.getElementById("grid");
-
+let cat = "todos", who = "todos";
+const chips = document.getElementById("chips"), grid = document.getElementById("grid"), whoEl = document.getElementById("who"), startgrid = document.getElementById("startgrid");
+const cart = new Map();
+const priceOf = (p,f)=>f==="d"?p.d:p.i;
 function renderChips(){
   chips.innerHTML = CATS.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
+  whoEl.innerHTML = WHOS.map(([k,l])=>`<button class="chip" type="button" data-w="${k}" aria-pressed="${k===who}">${l}</button>`).join("");
+}
+function priceBtn(p,f){
+  const on = cart.has(p.id+":"+f);
+  return `<button type="button" class="pr${f==="i"?" imp":""}" data-id="${p.id}" data-f="${f}" aria-pressed="${on}"><small>${f==="d"?"PDF":"Impresso"}</small><strong>${brl(priceOf(p,f))}</strong><em>${on?"✓ no pedido":"+ adicionar"}</em></button>`;
+}
+function card(p){
+  const cb = COMBOS.find(c=>c.ids.includes(p.id));
+  let note = "";
+  if(cb){const old=sumOf(cb.ids), pct=Math.round((1-cb.p/old)*100); note=`<a class="cbn" href="#combos" data-cmode="pdf">Está no ${cb.n}: economize ${pct}% →</a>`}
+  const tg = TAGS[p.id];
+  return `<article class="card">
+    <div class="cv">${tg?`<span class="tagb ${tg[1]}">${tg[0]}</span>`:""}<button type="button" class="cvb" data-pv="${p.id}" aria-label="Ver páginas de exemplo de ${p.n}"><img src="img/${p.id}.jpg" alt="Capa de ${p.n}" loading="lazy"></button></div>
+    <div class="bd">
+      <div class="meta">${p.pg}</div>
+      <h3>${p.n}</h3>
+      <p>${p.t}</p>
+      <button type="button" class="pvb" data-pv="${p.id}">Ver páginas de exemplo</button>
+      ${note}
+      <div class="prices${p.i?"":" one"}">${priceBtn(p,"d")}${p.i?priceBtn(p,"i"):""}</div>
+    </div>
+  </article>`;
 }
 function renderGrid(){
-  const list = P.filter(p=>cat==="todos"||p.c===cat);
-  grid.innerHTML = list.map(p=>`
-    <article class="card">
-      <div class="cv"><img src="img/${p.id}.jpg" alt="Capa de ${p.n}"></div>
-      <div class="bd">
-        <div class="meta">${p.pg}</div>
-        <h3>${p.n}</h3>
-        <p>${p.t}</p>
-        <div class="prices${p.i?"":" one"}">
-          <a class="pr" href="${wa(`Olá! Quero o PDF: ${p.n} (${brl(p.d)}).`)}" target="_blank" rel="noopener"><small>PDF</small><strong>${brl(p.d)}</strong></a>
-          ${p.i?`<a class="pr imp" href="${wa(`Olá! Quero a versão IMPRESSA: ${p.n} (${brl(p.i)}). Pode me passar prazo e frete?`)}" target="_blank" rel="noopener"><small>Impresso</small><strong>${brl(p.i)}</strong></a>`:""}
-        </div>
-      </div>
-    </article>`).join("");
+  const list = P.filter(p=>(cat==="todos"||p.c===cat)&&(who==="todos"||p.w.includes(who)));
+  grid.innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Nenhum material nessa combinação. Escolha "Todos" em um dos filtros.</div>`;
 }
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.k;renderChips();renderGrid();});
+function renderStart(){
+  const sample = `<article class="card sample"><div class="cv samp"><span class="tagb sage" style="position:absolute">Grátis</span><div><span>Coração Aberto</span><b>Amostra <em>grátis</em></b><span>7 páginas</span></div></div><div class="bd"><div class="meta">PDF · A5</div><h3>Amostra de 4 materiais</h3><p>Páginas do Devocional, do Planner, do Kit de versículos e dos Marcadores, para você conhecer antes de comprar.</p><a class="btn btn-primary" href="${wa("Olá! Quero a amostra grátis do Coração Aberto.")}" target="_blank" rel="noopener">Quero a amostra grátis</a></div></article>`;
+  startgrid.innerHTML = ["devocional30","versiculos","marcadores"].map(id=>card(byId[id])).join("") + sample;
+}
+function refreshBtns(){
+  document.querySelectorAll(".pr[data-id]").forEach(b=>{
+    const on = cart.has(b.dataset.id+":"+b.dataset.f);
+    b.setAttribute("aria-pressed",on);
+    b.querySelector("em").textContent = on?"✓ no pedido":"+ adicionar";
+  });
+}
+const cartBar=document.getElementById("cartbar"), cartSheet=document.getElementById("cartsheet"), cartToggle=document.getElementById("cartToggle");
+function cartMsg(total){
+  let t="Olá! Quero fazer um pedido:\n";
+  cart.forEach(v=>{const p=byId[v.id];t+=`• ${v.f==="d"?"PDF":"Impresso"}: ${p.n} (${brl(priceOf(p,v.f))})\n`});
+  t+=`Total: ${brl(total)}`;
+  if([...cart.values()].some(v=>v.f==="i")) t+=" (impressos com frete à parte)";
+  return t;
+}
+function cartHints(){
+  const pdf=new Set([...cart.values()].filter(v=>v.f==="d").map(v=>v.id));
+  const imp=new Set([...cart.values()].filter(v=>v.f==="i").map(v=>v.id));
+  const out=[];
+  COMBOS.forEach(c=>{
+    if(c.ids.every(id=>pdf.has(id))){const s=sumOf(c.ids)-c.p;out.push(`Dica: estes PDFs formam o <b>${c.n}</b>. No combo sai por ${brl(c.p)}, economia de ${brl(s)}. <a href="#combos" data-cmode="pdf">Ver combo</a>`)}
+    const ip=c.idsP||c.ids;
+    if(ip.every(id=>imp.has(id))){const s=ip.reduce((a,id)=>a+byId[id].i,0)-c.pi;out.push(`Dica: estes impressos formam o <b>${c.n}</b>. No combo sai por ${brl(c.pi)}, economia de ${brl(s)}. <a href="#combos" data-cmode="imp">Ver combo</a>`)}
+  });
+  return out;
+}
+function renderCart(){
+  const n=cart.size; let total=0; cart.forEach(v=>total+=priceOf(byId[v.id],v.f));
+  cartBar.hidden = n===0; document.body.classList.toggle("has-cart",n>0);
+  document.getElementById("cartN").textContent=n; document.getElementById("cartT").textContent=brl(total);
+  document.getElementById("cartSend").href = wa(cartMsg(total));
+  const items=[...cart.entries()].map(([k,v])=>{const p=byId[v.id];return `<div class="ci"><div><span class="f">${v.f==="d"?"PDF":"Impresso"}</span>${p.n}</div><div><strong>${brl(priceOf(p,v.f))}</strong><button type="button" data-rm="${k}" aria-label="Remover ${p.n}">×</button></div></div>`}).join("");
+  const hints=cartHints().map(h=>`<div class="chint">${h}</div>`).join("");
+  const note = [...cart.values()].some(v=>v.f==="i") ? `<div class="cnote">Impressos: o frete é calculado pelo seu CEP e combinado no WhatsApp.</div>` : "";
+  cartSheet.innerHTML = items+hints+note+`<button type="button" class="cclear" id="cclear">Limpar pedido</button>`;
+  if(n===0){cartSheet.hidden=true;cartToggle.setAttribute("aria-expanded","false")}
+  refreshBtns();
+}
+function toggleItem(id,f){const k=id+":"+f; cart.has(k)?cart.delete(k):cart.set(k,{id,f}); renderCart()}
+cartToggle.addEventListener("click",()=>{const o=cartSheet.hidden;cartSheet.hidden=!o;cartToggle.setAttribute("aria-expanded",String(o))});
+cartSheet.addEventListener("click",e=>{
+  const r=e.target.closest("[data-rm]"); if(r){cart.delete(r.dataset.rm);renderCart();return}
+  if(e.target.id==="cclear"){cart.clear();renderCart()}
+});
+/* pré-visualização */
+const pvEl=document.getElementById("pv"); let pvFrom=null;
+function openPV(id){
+  const p=byId[id]; pvFrom=document.activeElement;
+  document.getElementById("pvt").textContent=p.n;
+  document.getElementById("pvstrip").innerHTML=Array.from({length:PV[id]},(_,i)=>`<img src="img/prev/${id}_${i+1}.jpg" alt="Página de exemplo ${i+1} de ${p.n}" loading="lazy">`).join("");
+  document.getElementById("pvprices").innerHTML=priceBtn(p,"d")+(p.i?priceBtn(p,"i"):"");
+  document.getElementById("pvprices").className="prices"+(p.i?"":" one");
+  pvEl.hidden=false; document.getElementById("pvx").focus();
+}
+function closePV(){pvEl.hidden=true; if(pvFrom)pvFrom.focus()}
+document.getElementById("pvx").addEventListener("click",closePV);
+pvEl.addEventListener("click",e=>{if(e.target===pvEl)closePV()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pvEl.hidden)closePV()});
+document.addEventListener("click",e=>{
+  const pr=e.target.closest(".pr[data-id]"); if(pr){toggleItem(pr.dataset.id,pr.dataset.f);return}
+  const pvb=e.target.closest("[data-pv]"); if(pvb){openPV(pvb.dataset.pv);return}
+  const cm=e.target.closest("a[data-cmode]"); if(cm){cmode=cm.dataset.cmode;renderCombos()}
+  const ch=e.target.closest(".chip"); if(ch){ if(ch.dataset.k){cat=ch.dataset.k} else if(ch.dataset.w){who=ch.dataset.w} renderChips();renderGrid(); }
+});
 
 const COMBOS = [
  {n:"Combo Devoção",ids:["devocional30","jdev","versiculos"],p:64.90,pi:189.90,l:["Devocional 30 dias com Deus","Journal devocional","Kit de versículos"]},
@@ -468,7 +646,7 @@ renderCombos();
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 document.querySelectorAll("[data-ig]").forEach(a=>{a.href=`https://instagram.com/${CONFIG.instagram}`;a.target="_blank";a.rel="noopener"});
 
-renderChips();renderGrid();
+renderChips();renderGrid();renderStart();
 
 /* ===== Chat de dúvidas ===== */
 const $ = id => document.getElementById(id);
@@ -493,10 +671,16 @@ const KB = {
  igreja:{q:"Compra para igreja ou célula",a:"O material para célula e igreja pode ser usado com o seu grupo. Para impressos em quantidade, passamos um orçamento com desconto no WhatsApp. Diga quantas unidades e quais materiais.",next:["combos","prazo","atendente"]},
  combos:{q:"Tem desconto em combos?",a:`Tem sim. Os <b>combos em PDF</b> têm de 18% a 26% de desconto, e a <b>Biblioteca completa</b> sai por ${brl(297)}. Os <b>combos impressos</b> também têm desconto, um pouco menor porque há custo de gráfica. Veja na seção <a href="#combos">Combos</a>.`,next:["dig","pag","escolher"]},
  pers:{q:"Faz material personalizado?",a:"Fazemos, caso a caso: capa com nome, versão para igreja e materiais sob medida. Conte o que você precisa no WhatsApp ou no direct do Instagram.",next:["igreja","atendente","pag"]},
+ garantia:{q:"Tem garantia?",a:"Para o PDF, sim: se o arquivo não abrir ou vier com defeito, a gente corrige ou devolve o valor.",next:["pdf","pag","amostra"]},
+ amostra:{q:"Tem amostra grátis?",a:`Tem. É um PDF com páginas de 4 materiais para você conhecer o estilo. ${link(wa("Olá! Quero a amostra grátis do Coração Aberto."),"Peça no WhatsApp")} e enviamos para você. Também dá para ver páginas de exemplo em cada cartão, no botão "Ver páginas de exemplo".`,next:["garantia","escolher","combos"]},
+ pedido:{q:"Posso pedir vários materiais?",a:"Pode. Toque nos preços do PDF ou do impresso em cada material para montar o pedido. Uma barra no fim da tela mostra o total, e o botão dela envia a lista inteira em uma só mensagem no WhatsApp.",next:["pag","combos","frete"]},
  atendente:{q:"Falar com uma pessoa",a:`Claro! ${link(wa("Olá! Vim pelo chat da página e quero falar com uma pessoa."),"Chamar no WhatsApp")} ou mande um direct em ${link("https://instagram.com/"+CONFIG.instagram,"@"+CONFIG.instagram)}.`,next:["pdf","dig","combos"]}
 };
-const START = ["escolher","dig","pdf","pag","combos","prazo"];
+const START = ["escolher","amostra","dig","pdf","pag","combos","pedido"];
 const KEYS = [
+ [/garantia|devol|reembolso|n[aã]o abr|defeito/,"garantia"],
+ [/amostra|gr[aá]tis|gratuito|testar|exemplo/,"amostra"],
+ [/v[aá]rios|carrinho|mais de um|varios|montar pedido/,"pedido"],
  [/falar|atendente|pessoa|humano|whats|contato/,"atendente"],
  [/pix|pag|dinheiro|cart[aã]o|parcel|boleto|valor|pre[cç]o|quanto custa/,"pag"],
  [/prazo|demora|dias|quando chega|tempo/,"prazo"],
