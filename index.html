@@ -91,7 +91,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     </div>
     <div class="scene">
       <img src="img/hero.jpg" alt="Planner digital no tablet, devocional aberto, xícara de café e marcador de Bíblia sobre uma mesa" width="1000" height="900">
-      <div class="badge"><b>28 materiais</b>em PDF, uns também impressos</div>
+      <div class="badge"><b>37 materiais</b>em PDF, uns também impressos</div>
     </div>
   </div>
 </section>
@@ -267,7 +267,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
 <section class="band" aria-label="Destaques">
   <div class="wrap">
     <p class="q">Um tempo com Deus, todos os dias, sem complicação.</p>
-    <div class="nums"><div><b>28</b><span>materiais no catálogo</span></div><div><b>2</b><span>formatos: PDF e impresso</span></div><div><b>R$ 14,90</b><span>preço do primeiro PDF</span></div></div>
+    <div class="nums"><div><b>37</b><span>materiais no catálogo</span></div><div><b>2</b><span>formatos: PDF e impresso</span></div><div><b>R$ 14,90</b><span>preço do primeiro PDF</span></div></div>
   </div>
 </section>
 
@@ -607,7 +607,7 @@ body.has-cart footer{padding-bottom:110px}
 @keyframes pls{40%{transform:scale(1.55)}}
 #produtos{background-color:#FBF6EF;transition:background-color .9s ease}
 .jb{--jc:#B07D6E}
-.jb[data-j=orar]{--jc:#B07D6E}.jb[data-j=organizar]{--jc:#6F8A5C}.jb[data-j=casal]{--jc:#9A7B3F}.jb[data-j=igreja]{--jc:#6F8296}
+.jb[data-j=orar]{--jc:#B07D6E}.jb[data-j=organizar]{--jc:#6F8A5C}.jb[data-j=casal]{--jc:#9A7B3F}.jb[data-j=igreja]{--jc:#6F8296}.jb[data-j=ano]{--jc:#A8794B}
 .jt{display:flex;align-items:center;gap:14px}
 .ji{width:46px;height:46px;border-radius:50%;background:var(--jc);display:grid;place-items:center;flex:none;box-shadow:0 10px 18px -10px var(--jc)}
 .ji svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -689,31 +689,41 @@ const P = [
  {id:"celula",c:"igreja",n:"Estudo de célula",t:"12 encontros prontos, com texto, perguntas e oração.",pg:"27 páginas · A5",d:39.90,i:79.90},
  {id:"lideres",c:"igreja",n:"Kit para líderes",t:"Planejamento, membros, presença, acompanhamento e visitas.",pg:"29 páginas · A5",d:44.90,i:89.90},
  {id:"oracao_grupo",c:"igreja",n:"Livreto de oração em grupo",t:"Um roteiro por semana, durante 12 semanas.",pg:"27 páginas · A5",d:29.90,i:69.90},
- {id:"escola",c:"igreja",n:"Escola dominical infantil",t:"8 histórias para colorir, jogo da memória, quiz e certificado.",pg:"14 páginas · A4",d:39.90,i:79.90}
+ {id:"escola",c:"igreja",n:"Escola dominical infantil",t:"8 histórias para colorir, jogo da memória, quiz e certificado.",pg:"14 páginas · A4",d:39.90,i:79.90},
+ {id:"planner2027",c:"planners",n:"Planner cristão 2027",t:"Com as datas de 2027: 12 meses, 53 semanas, feriados, datas cristãs, metas, hábitos e oração.",pg:"82 páginas · A5",d:44.90,i:139.90},
+ {id:"calendario2027",c:"planners",n:"Calendário 2027",t:"12 meses com tema, passagem para ler, feriados e espaço para anotações.",pg:"17 páginas · A4",d:24.90,i:59.90},
+ {id:"palavra2027",c:"cartoes",n:"Kit Minha palavra 2027",t:"36 cartões de palavra do ano, com passagem bíblica e frase, para escolher e imprimir.",pg:"12 páginas · A4",d:24.90,i:54.90},
+ {id:"leitura2027",c:"planners",n:"Plano de leitura bíblica 2027",t:"A Bíblia em 1 ano, com a leitura de cada dia no calendário de 2027.",pg:"18 páginas · A5",d:29.90,i:69.90},
+ {id:"jejum21",c:"devocionais",n:"21 dias de oração e jejum",t:"Devocional guiado com leitura, reflexão, oração, anotações e testemunho.",pg:"32 páginas · A5",d:34.90,i:79.90},
+ {id:"lideres2027",c:"igreja",n:"Kit para líderes 2027",t:"Planejamento do ano, temas do mês, membros, escala, relatórios e visitantes.",pg:"38 páginas · A5",d:44.90,i:99.90},
+ {id:"caderno_oracao",c:"planners",n:"Caderno de oração",t:"Pedidos, respostas, gratidão e notas. No PDF: versão para digitar e versão para caneta.",pg:"18 páginas · A5 · 2 versões no PDF",d:39.90,i:99.90},
+ {id:"caderno_casal",c:"planners",n:"Caderno de casal",t:"Perguntas, orações e metas para crescerem juntos. PDF para digitar e para caneta.",pg:"22 páginas · A5 · 2 versões no PDF",d:39.90,i:109.90},
+ {id:"caderno_sermoes",c:"planners",n:"Caderno de sermões",t:"Mensagens, versículos-chave e aplicação. PDF para digitar e para caneta.",pg:"23 páginas · A5 · 2 versões no PDF",d:39.90,i:99.90}
 ];
-const WHO = {devocional30:["eu"],maes:["eu","familia"],casais:["casal"],advento:["familia"],natal:["familia"],pascoa:["familia"],planner:["eu"],digital:["eu"],jdev:["eu"],memorias:["casal","familia"],gratidao:["eu"],jejum:["eu"],respondidas:["eu"],financas:["eu","familia"],estudos:["eu","celula"],leitura:["eu"],mulheres:["eu"],homens:["eu"],jovens:["eu"],tracker:["eu"],versiculos:["eu","familia"],marcadores:["eu"],cartoes_oracao:["eu","familia"],aniv_casamento:["casal","familia"],celula:["celula"],lideres:["celula"],oracao_grupo:["celula"],escola:["celula","familia"]};
+const WHO = {devocional30:["eu"],maes:["eu","familia"],casais:["casal"],advento:["familia"],natal:["familia"],pascoa:["familia"],planner:["eu"],digital:["eu"],jdev:["eu"],memorias:["casal","familia"],gratidao:["eu"],jejum:["eu"],respondidas:["eu"],financas:["eu","familia"],estudos:["eu","celula"],leitura:["eu"],mulheres:["eu"],homens:["eu"],jovens:["eu"],tracker:["eu"],versiculos:["eu","familia"],marcadores:["eu"],cartoes_oracao:["eu","familia"],aniv_casamento:["casal","familia"],celula:["celula"],lideres:["celula"],oracao_grupo:["celula"],escola:["celula","familia"],planner2027:["eu"],calendario2027:["eu","familia","celula"],palavra2027:["eu","familia"],leitura2027:["eu"],jejum21:["eu","celula"],lideres2027:["celula"],caderno_oracao:["eu"],caderno_casal:["casal"],caderno_sermoes:["eu","celula"]};
 P.forEach(p=>p.w=WHO[p.id]||[]);
 const WHOS=[["todos","Todos"],["eu","Para mim"],["casal","Para o casal"],["familia","Para minha família"],["celula","Para célula ou igreja"]];
-const TAGS = {devocional30:["Comece por aqui",""],versiculos:["Comece por aqui",""],marcadores:["Oferta de entrada","gold"]};
-const PV = {"devocional30": 4, "maes": 4, "casais": 4, "advento": 4, "natal": 3, "pascoa": 4, "planner": 4, "digital": 4, "jdev": 4, "memorias": 4, "gratidao": 4, "jejum": 4, "respondidas": 4, "financas": 4, "estudos": 4, "leitura": 4, "mulheres": 4, "homens": 4, "jovens": 4, "tracker": 4, "versiculos": 3, "marcadores": 4, "cartoes_oracao": 4, "aniv_casamento": 4, "celula": 4, "lideres": 4, "escola": 4, "oracao_grupo": 4};
+const TAGS = {devocional30:["Comece por aqui",""],versiculos:["Comece por aqui",""],marcadores:["Oferta de entrada","gold"],planner2027:["Novo 2027","gold"],calendario2027:["Novo 2027","gold"],palavra2027:["Novo 2027","gold"],leitura2027:["Novo 2027","gold"],jejum21:["Novo","gold"],lideres2027:["Novo 2027","gold"],caderno_oracao:["Novo",""],caderno_casal:["Novo",""],caderno_sermoes:["Novo",""]};
+const PV = {"devocional30": 4, "maes": 4, "casais": 4, "advento": 4, "natal": 3, "pascoa": 4, "planner": 4, "digital": 4, "jdev": 4, "memorias": 4, "gratidao": 4, "jejum": 4, "respondidas": 4, "financas": 4, "estudos": 4, "leitura": 4, "mulheres": 4, "homens": 4, "jovens": 4, "tracker": 4, "versiculos": 3, "marcadores": 4, "cartoes_oracao": 4, "aniv_casamento": 4, "celula": 4, "lideres": 4, "escola": 4, "oracao_grupo": 4, "planner2027": 4, "calendario2027": 4, "palavra2027": 4, "leitura2027": 4, "jejum21": 4, "lideres2027": 4, "caderno_oracao": 4, "caderno_casal": 4, "caderno_sermoes": 4};
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 /* total considerando as 3 versões do journal de memórias */
 const sumOf = ids => ids.reduce((s,id)=>s+byId[id].d*(id==="memorias"?3:1),0);
 
 const JOUR=[
- {k:"orar",t:"Para orar todos os dias",d:"Devocionais, journals e cartões para o seu tempo diário com Deus.",ids:["devocional30","jdev","versiculos","gratidao","cartoes_oracao","jejum","respondidas","marcadores"]},
+ {k:"ano",t:"Ano novo 2027",d:"Planner, calendário, palavra do ano e leitura bíblica para começar 2027 com Deus.",ids:["planner2027","calendario2027","palavra2027","leitura2027","jejum21"]},
+ {k:"orar",t:"Para orar todos os dias",d:"Devocionais, journals e cartões para o seu tempo diário com Deus.",ids:["devocional30","jdev","versiculos","gratidao","cartoes_oracao","jejum","respondidas","marcadores","caderno_oracao"]},
  {k:"organizar",t:"Para organizar o ano",d:"Planners, leitura bíblica e acompanhamento de hábitos.",ids:["planner","digital","leitura","tracker","estudos","financas","mulheres","homens","jovens"]},
- {k:"casal",t:"Para o casal e a família",d:"Devocionais, presentes e datas especiais para viver juntos.",ids:["casais","maes","memorias","aniv_casamento","advento","natal","pascoa"]},
- {k:"igreja",t:"Para a célula e a igreja",d:"Estudos, planejamento e materiais prontos para o grupo.",ids:["celula","lideres","oracao_grupo","escola"]}
+ {k:"casal",t:"Para o casal e a família",d:"Devocionais, presentes e datas especiais para viver juntos.",ids:["casais","maes","memorias","aniv_casamento","advento","natal","pascoa","caderno_casal"]},
+ {k:"igreja",t:"Para a célula e a igreja",d:"Estudos, planejamento e materiais prontos para o grupo.",ids:["celula","lideres","oracao_grupo","escola","lideres2027","caderno_sermoes"]}
 ];
-const JI={orar:'<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg>',organizar:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',casal:'<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10.5 4.5 12 7l1.5-2.5"/></svg>',igreja:'<svg viewBox="0 0 24 24"><path d="M4 20V11l8-5 8 5v9z"/><path d="M12 6V2M10 4h4"/><path d="M10 20v-5h4v5"/></svg>'};
-const TINT={orar:"#F8E9E4",organizar:"#EAF0E2",casal:"#F7EDD9",igreja:"#E9EEF3"};
+const JI={orar:'<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg>',organizar:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',casal:'<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10.5 4.5 12 7l1.5-2.5"/></svg>',ano:'<svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6 6.1.5-4.6 4 1.4 6-5.3-3.2L6.7 19l1.4-6-4.6-4 6.1-.5z"/></svg>',igreja:'<svg viewBox="0 0 24 24"><path d="M4 20V11l8-5 8 5v9z"/><path d="M12 6V2M10 4h4"/><path d="M10 20v-5h4v5"/></svg>'};
+const TINT={orar:"#F8E9E4",organizar:"#EAF0E2",casal:"#F7EDD9",igreja:"#E9EEF3",ano:"#F5EBDD"};
 let jio=null;
 function watchJ(){const sec=document.getElementById("produtos"); if(jio)jio.disconnect(); jio=null;
   if(grid.className!=="jwrap"){sec.style.backgroundColor="";return}
   jio=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)sec.style.backgroundColor=TINT[en.target.dataset.j]})},{rootMargin:"-45% 0px -45% 0px"});
   grid.querySelectorAll(".jb").forEach(x=>jio.observe(x))}
-const COMP={devocional30:"versiculos",versiculos:"marcadores",marcadores:"versiculos",jdev:"gratidao",gratidao:"respondidas",jejum:"respondidas",respondidas:"cartoes_oracao",cartoes_oracao:"versiculos",planner:"leitura",digital:"leitura",leitura:"estudos",tracker:"planner",financas:"planner",estudos:"leitura",mulheres:"jdev",homens:"jdev",jovens:"devocional30",casais:"memorias",maes:"memorias",memorias:"aniv_casamento",aniv_casamento:"cartoes_oracao",advento:"natal",natal:"advento",pascoa:"advento",celula:"lideres",lideres:"celula",oracao_grupo:"celula",escola:"lideres"};
+const COMP={devocional30:"versiculos",versiculos:"marcadores",marcadores:"versiculos",jdev:"gratidao",gratidao:"respondidas",jejum:"respondidas",respondidas:"cartoes_oracao",cartoes_oracao:"versiculos",planner:"leitura",digital:"leitura",leitura:"estudos",tracker:"planner",financas:"planner",estudos:"leitura",mulheres:"jdev",homens:"jdev",jovens:"devocional30",casais:"memorias",maes:"memorias",memorias:"aniv_casamento",aniv_casamento:"cartoes_oracao",advento:"natal",natal:"advento",pascoa:"advento",celula:"lideres",lideres:"celula",oracao_grupo:"celula",escola:"lideres",planner2027:"calendario2027",calendario2027:"palavra2027",palavra2027:"leitura2027",leitura2027:"planner2027",jejum21:"caderno_oracao",lideres2027:"celula",caderno_oracao:"jejum21",caderno_casal:"casais",caderno_sermoes:"estudos"};
 let fmt = "d"; const jopen = new Set();
 let cat = "todos", who = "todos";
 const chips = document.getElementById("chips"), grid = document.getElementById("grid"), whoEl = document.getElementById("who"), startgrid = document.getElementById("startgrid");
@@ -745,12 +755,13 @@ function card(p){
     </div>
   </article>`;
 }
+const RETRO = `<article class="card sample"><div class="cv samp"><span class="tagb sage" style="position:absolute">Grátis</span><div><span>Coração Aberto</span><b>Retrospectiva <em>2026</em></b><span>14 páginas</span></div></div><div class="bd"><div class="meta">PDF · A5</div><h3>Retrospectiva 2026 e metas 2027</h3><p>Guia gratuito para olhar o ano que passou, agradecer e planejar 2027 com Deus.</p><a class="btn btn-primary" href="${wa("Olá! Quero o guia grátis Retrospectiva 2026 e metas 2027.")}" target="_blank" rel="noopener">Quero o guia grátis</a></div></article>`;
 function renderGrid(){
   const filtered = cat!=="todos"||who!=="todos";
   if(!filtered){
     grid.className="jwrap";
-    grid.innerHTML = JOUR.map(j=>{const open=jopen.has(j.k), ids=open?j.ids:j.ids.slice(0,4);
-      return `<div class="jb" data-j="${j.k}"><div class="jh"><div class="jt"><span class="ji">${JI[j.k]}</span><div><h3>${j.t}</h3><p>${j.d}</p></div></div>${j.ids.length>4?`<button type="button" class="jall" data-j="${j.k}" aria-expanded="${open}">${open?"Mostrar menos":`Ver todos (${j.ids.length})`}</button>`:""}</div><div class="grid">${ids.map(id=>card(byId[id])).join("")}</div></div>`}).join("");
+    grid.innerHTML = JOUR.map(j=>{const lim=j.k==="ano"?3:4, open=jopen.has(j.k), ids=open?j.ids:j.ids.slice(0,lim);
+      return `<div class="jb" data-j="${j.k}"><div class="jh"><div class="jt"><span class="ji">${JI[j.k]}</span><div><h3>${j.t}</h3><p>${j.d}</p></div></div>${j.ids.length>lim?`<button type="button" class="jall" data-j="${j.k}" aria-expanded="${open}">${open?"Mostrar menos":`Ver todos (${j.ids.length+(j.k==="ano"?1:0)})`}</button>`:""}</div><div class="grid">${(j.k==="ano"?RETRO:"")+ids.map(id=>card(byId[id])).join("")}</div></div>`}).join("");
   } else {
     grid.className="grid";
     const list = P.filter(p=>(cat==="todos"||p.c===cat)&&(who==="todos"||p.w.includes(who)));
@@ -830,7 +841,7 @@ function fly(r){
 }
 (function(){
   const els=[...document.querySelectorAll(".band .nums b")]; if(!els.length)return;
-  const spec=[v=>String(Math.round(v)),v=>String(Math.round(v)),v=>brl(v)], to=[28,2,14.9], orig=els.map(e=>e.textContent);
+  const spec=[v=>String(Math.round(v)),v=>String(Math.round(v)),v=>brl(v)], to=[37,2,14.9], orig=els.map(e=>e.textContent);
   if(RM||!("IntersectionObserver" in window))return;
   const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return; io.unobserve(en.target); const i=els.indexOf(en.target), t0=performance.now();
     (function tick(now){const k=Math.min(1,(now-t0)/1200), v=to[i]*(1-Math.pow(1-k,3)); en.target.textContent=k<1?spec[i](v):orig[i]; if(k<1)requestAnimationFrame(tick)})(t0)})},{threshold:.6});
@@ -936,6 +947,7 @@ document.addEventListener("click",e=>{
 });
 
 const COMBOS = [
+ {n:"Combo Ano Novo",ids:["planner2027","calendario2027","palavra2027","leitura2027"],p:94.90,pi:249.90,l:["Planner cristão 2027","Calendário 2027","Kit Minha palavra 2027","Plano de leitura bíblica 2027"]},
  {n:"Combo Devoção",ids:["devocional30","jdev","versiculos"],p:74.90,pi:219.90,l:["Devocional 30 dias com Deus","Journal devocional","Kit de versículos"]},
  {n:"Combo Planejamento",ids:["planner","digital","leitura"],p:104.90,idsP:["planner","leitura"],pi:204.90,l:["Planner cristão","Planner digital (2 versões)","Planner de leitura bíblica"],lP:["Planner cristão","Planner de leitura bíblica","Brinde: Planner digital em PDF"]},
  {n:"Combo Família",ids:["maes","casais","advento","pascoa"],p:89.90,pi:229.90,l:["Devocional para mães","Devocional para casais","Advento em família","Kit Páscoa"]},
@@ -954,7 +966,7 @@ function comboCard(c){
   const list = (pdf ? c.l : (c.lP||c.l)).map(x=>`<li>${x}</li>`).join("");
   return `<div class="cb${pdf?"":" imp"}"><span class="fmt">${pdf?"PDF":"Impresso e encadernado"}</span><h3>${c.n}</h3><ul>${list}</ul><span class="save">Economize ${pct}%</span><div><div class="old">de ${brl(old)}</div><div class="price">${brl(price)}</div>${pdf?"":'<div class="fr">+ frete, calculado pelo seu CEP</div>'}</div><button type="button" class="btn btn-primary cbadd" data-k="combo${COMBOS.indexOf(c)}:${pdf?"d":"i"}" data-n="${c.n}" data-f="${pdf?"d":"i"}" data-p="${price}" aria-pressed="${cart.has("combo"+COMBOS.indexOf(c)+":"+(pdf?"d":"i"))}">${cart.has("combo"+COMBOS.indexOf(c)+":"+(pdf?"d":"i"))?"✓ No carrinho":"Adicionar ao carrinho"}</button></div>`;
 }
-const full = {n:"Biblioteca Coração Aberto",ids:ALL,p:339.90,l:["Todos os 28 materiais do catálogo em PDF","As 3 versões do Journal de memórias (casal, mãe e noiva)","Planner digital nas versões digitar e caneta"]};
+const full = {n:"Biblioteca Coração Aberto",ids:ALL,p:449.90,l:["Todos os 37 materiais do catálogo em PDF","As 3 versões do Journal de memórias (casal, mãe e noiva)","Planner digital nas versões digitar e caneta"]};
 function bigCard(){
   if(cmode==="pdf"){
     const old = sumOf(full.ids), pct = Math.round((1-full.p/old)*100);
@@ -987,7 +999,7 @@ const QZ=[
  {q:"Quanto tempo você consegue dedicar por vez?",o:[["5","5 a 10 minutos"],["15","15 a 20 minutos"],["30","30 minutos ou mais"]]},
  {q:"Como você prefere usar?",o:[["tablet","PDF no tablet ou celular"],["casa","PDF para imprimir em casa"],["papel","Impresso e encadernado"]]}
 ];
-const TIME={devocional30:["5","15"],jdev:["15","30"],gratidao:["5","15"],jejum:["15","30"],respondidas:["5","15"],versiculos:["5"],marcadores:["5"],cartoes_oracao:["5","15"],planner:["15","30"],digital:["15","30"],leitura:["15","30"],tracker:["5"],financas:["15","30"],estudos:["30"],mulheres:["15"],homens:["15"],jovens:["15"],casais:["15"],maes:["15"],memorias:["15","30"],aniv_casamento:["5"],advento:["15"],natal:["5"],pascoa:["15"],celula:["30"],lideres:["30"],oracao_grupo:["15","30"],escola:["30"]};
+const TIME={devocional30:["5","15"],jdev:["15","30"],gratidao:["5","15"],jejum:["15","30"],respondidas:["5","15"],versiculos:["5"],marcadores:["5"],cartoes_oracao:["5","15"],planner:["15","30"],digital:["15","30"],leitura:["15","30"],tracker:["5"],financas:["15","30"],estudos:["30"],mulheres:["15"],homens:["15"],jovens:["15"],casais:["15"],maes:["15"],memorias:["15","30"],aniv_casamento:["5"],advento:["15"],natal:["5"],pascoa:["15"],celula:["30"],lideres:["30"],oracao_grupo:["15","30"],escola:["30"],planner2027:["15","30"],calendario2027:["5"],palavra2027:["5"],leitura2027:["15","30"],jejum21:["15","30"],lideres2027:["30"],caderno_oracao:["15","30"],caderno_casal:["15","30"],caderno_sermoes:["30"]};
 const WL=Object.fromEntries(QZ[0].o), TL=Object.fromEntries(QZ[1].o);
 let qs={a:[]};
 function quizPicks(){
@@ -1065,15 +1077,19 @@ const KB = {
  imprimir:{q:"Posso imprimir em casa?",a:"Pode, para uso pessoal e da sua família. Imprima em tamanho real (sem a opção 'ajustar à página'). Papel sulfite 90 g funciona bem, e dá para encadernar em uma gráfica rápida.",next:["revenda","dig","igreja"]},
  revenda:{q:"Posso revender ou compartilhar?",a:"Não. O arquivo é para uso pessoal. Não é permitido revender, repassar ou compartilhar em grupos. Se você quer vender impressos, fale com a gente no WhatsApp.",next:["igreja","imprimir","atendente"]},
  igreja:{q:"Compra para igreja ou célula",a:"O material para célula e igreja pode ser usado com o seu grupo. Para impressos em quantidade, passamos um orçamento com desconto no WhatsApp. Diga quantas unidades e quais materiais.",next:["combos","prazo","atendente"]},
- combos:{q:"Tem desconto em combos?",a:`Tem sim. Os <b>combos em PDF</b> têm de 16% a 28% de desconto, e a <b>Biblioteca completa</b> sai por ${brl(339.90)}. Os <b>combos impressos</b> também têm desconto, um pouco menor porque há custo de gráfica. Veja na seção <a href="#combos">Combos</a>.`,next:["dig","pag","escolher"]},
+ combos:{q:"Tem desconto em combos?",a:`Tem sim. Os <b>combos em PDF</b> têm de 16% a 28% de desconto, e a <b>Biblioteca completa</b> sai por ${brl(449.90)}. Os <b>combos impressos</b> também têm desconto, um pouco menor porque há custo de gráfica. Veja na seção <a href="#combos">Combos</a>.`,next:["dig","pag","escolher"]},
  pers:{q:"Faz material personalizado?",a:"Fazemos, caso a caso: capa com nome, versão para igreja e materiais sob medida. Conte o que você precisa no WhatsApp ou no direct do Instagram.",next:["igreja","atendente","pag"]},
  garantia:{q:"Tem garantia?",a:"Para o PDF, sim: se o arquivo não abrir ou vier com defeito, a gente corrige ou devolve o valor.",next:["pdf","pag","amostra"]},
  amostra:{q:"Tem amostra grátis?",a:`Tem. É um PDF com páginas de 4 materiais para você conhecer o estilo. ${link(wa("Olá! Quero a amostra grátis do Coração Aberto."),"Peça no WhatsApp")} e enviamos para você. Também dá para ver páginas de exemplo em cada cartão, no botão "Ver páginas de exemplo".`,next:["garantia","escolher","combos"]},
  pedido:{q:"Posso pedir vários materiais?",a:"Pode. Em cada material, toque em Adicionar ao carrinho no preço do PDF ou do impresso. Uma barra no fim da tela mostra o total. Ao abrir o carrinho, você revisa os itens e só depois finaliza no WhatsApp, com a lista inteira em uma só mensagem.",next:["pag","combos","frete"]},
  atendente:{q:"Falar com uma pessoa",a:`Claro! ${link(wa("Olá! Vim pelo chat da página e quero falar com uma pessoa."),"Chamar no WhatsApp")} ou mande um direct em ${link("https://instagram.com/"+CONFIG.instagram,"@"+CONFIG.instagram)}.`,next:["pdf","dig","combos"]}
 };
+KB.ano2027={q:"Tem material para 2027?",a:`Tem. O <b>Planner cristão 2027</b> (com as datas do ano), o <b>Calendário 2027</b>, o <b>Kit Minha palavra 2027</b>, o <b>Plano de leitura bíblica 2027</b>, os <b>21 dias de oração e jejum</b> e o <b>Kit para líderes 2027</b>. Veja em <a href="#produtos">Ano novo 2027</a>. E tem um guia grátis: ${link(wa("Olá! Quero o guia grátis Retrospectiva 2026 e metas 2027."),"peça no WhatsApp")}.`,next:["combos","pag","dig"]};
+KB.cadernos={q:"Como funcionam os cadernos?",a:"Os cadernos de oração, de casal e de sermões vêm em PDF com duas versões: <b>Digitar</b> (campos para escrever no teclado) e <b>Caneta</b> (para escrever com a caneta no tablet). O impresso é A5, para escrever à mão. O nome na capa, você mesmo escreve.",next:["tablet","dig","pag"]};
 const START = ["escolher","amostra","dig","pdf","pag","combos","pedido"];
 const KEYS = [
+ [/2027|ano novo|retrospectiva|calend[aá]rio|palavra do ano/,"ano2027"],
+ [/caderno/,"cadernos"],
  [/garantia|devol|reembolso|n[aã]o abr|defeito/,"garantia"],
  [/amostra|gr[aá]tis|gratuito|testar|exemplo/,"amostra"],
  [/v[aá]rios|carrinho|mais de um|varios|montar pedido/,"pedido"],
