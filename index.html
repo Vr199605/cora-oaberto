@@ -718,7 +718,7 @@ const TAGS = {devocional30:["Comece por aqui",""],versiculos:["Comece por aqui",
 const PV = {"devocional30": 4, "maes": 4, "casais": 4, "advento": 4, "natal": 3, "pascoa": 4, "planner": 4, "digital": 4, "jdev": 4, "memorias": 4, "gratidao": 4, "jejum": 4, "respondidas": 4, "financas": 4, "estudos": 4, "leitura": 4, "mulheres": 4, "homens": 4, "jovens": 4, "tracker": 4, "versiculos": 3, "marcadores": 4, "cartoes_oracao": 4, "aniv_casamento": 4, "celula": 4, "lideres": 4, "escola": 4, "oracao_grupo": 4, "planner2027": 4, "calendario2027": 4, "palavra2027": 4, "leitura2027": 4, "jejum21": 4, "lideres2027": 4, "caderno_oracao": 4, "caderno_casal": 4, "caderno_sermoes": 4, "culto_kids": 4, "oracao_kids": 4, "gratidao_kids": 4, "advento_kids": 4, "caligrafia_kids": 4, "escola_kids": 4, "planner_kids": 4, "jogo_kids": 4, "certificados_kids": 4, "biblia_adulto": 4, "biblia_kids": 4};
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 /* total considerando as 3 versões do journal de memórias */
-const sumOf = ids => ids.reduce((s,id)=>s+byId[id].d*(id==="memorias"?3:1),0);
+const sumOf = ids => ids.reduce((s,id)=>s+(id==="biblia_adulto"?byId[id].d+byId[id].vc+byId[id].vt:byId[id].d*(id==="memorias"?3:1)),0);
 
 const JOUR=[
  {k:"biblias",t:"Bíblias para ler e estudar",d:"A Bíblia de estudo com diário para você e a Bíblia ilustrada para as crianças.",ids:["biblia_adulto","biblia_kids"]},
@@ -962,6 +962,7 @@ document.addEventListener("click",e=>{
 });
 
 const COMBOS = [
+ {n:"Kit Completo das Bíblias",ids:["biblia_adulto","biblia_kids"],p:159.90,pi:339.90,l:["Bíblia de Estudo e Journaling (no digital: PDF simples, clicável e digitável)","Bíblia Ilustrada Infantil","No impresso: as duas Bíblias encadernadas, com capa"]},
  {n:"Combo Crianças em Família",ids:["culto_kids","gratidao_kids","oracao_kids","caligrafia_kids"],p:89.90,pi:289.90,l:["Culto doméstico infantil","Diário de gratidão infantil","Cartões de oração infantis","Caderno de caligrafia bíblica"]},
  {n:"Combo Ministério Infantil",ids:["escola_kids","planner_kids","jogo_kids","certificados_kids"],p:99.90,pi:299.90,l:["Escola bíblica infantil, 12 aulas","Planner do ministério infantil","Jogo de cartas bíblico infantil","Certificados e lembrancinhas"]},
  {n:"Combo Ano Novo",ids:["planner2027","calendario2027","palavra2027","leitura2027"],p:94.90,pi:329.90,l:["Planner cristão 2027","Calendário 2027","Kit Minha palavra 2027","Plano de leitura bíblica 2027"]},
