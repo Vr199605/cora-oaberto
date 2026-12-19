@@ -809,7 +809,7 @@ function cartHints(){
   const pdf=new Set([...cart.values()].filter(v=>v.f==="d"&&v.id).map(v=>v.id));
   const imp=new Set([...cart.values()].filter(v=>v.f==="i"&&v.id).map(v=>v.id));
   const out=[];
-  COMBOS.forEach(c=>{
+  COMBOS.forEach(c=>{ if(c.only) return;
     if(c.ids.every(id=>pdf.has(id))){const s=sumOf(c.ids)-c.p;out.push(`Dica: estes PDFs formam o <b>${c.n}</b>. No combo sai por ${brl(c.p)}, economia de ${brl(s)}. <a href="#combos" data-cmode="pdf">Ver combo</a>`)}
     const ip=c.idsP||c.ids;
     if(ip.every(id=>imp.has(id))){const s=ip.reduce((a,id)=>a+byId[id].i,0)-c.pi;out.push(`Dica: estes impressos formam o <b>${c.n}</b>. No combo sai por ${brl(c.pi)}, economia de ${brl(s)}. <a href="#combos" data-cmode="imp">Ver combo</a>`)}
@@ -962,7 +962,8 @@ document.addEventListener("click",e=>{
 });
 
 const COMBOS = [
- {n:"Kit Completo das Bíblias",ids:["biblia_adulto","biblia_kids"],p:159.90,pi:339.90,l:["Bíblia de Estudo e Journaling (no digital: PDF simples, clicável e digitável)","Bíblia Ilustrada Infantil","No impresso: as duas Bíblias encadernadas, com capa"]},
+ {n:"Kit Completo das Bíblias",ids:["biblia_adulto","biblia_kids"],p:159.90,pi:359.90,l:["Bíblia de Estudo e Journaling, em PDF simples, clicável e digitável","Bíblia Ilustrada Infantil em PDF"],lP:["Bíblia de Estudo e Journaling impressa e encadernada","Bíblia Ilustrada Infantil impressa e encadernada","Capa e acabamento do mesmo padrão da loja"]},
+ {n:"Kit Completo Impresso + Digital",ids:["biblia_adulto","biblia_kids"],only:"imp",pi:489.90,ex:214.60,l:[],lP:["As duas Bíblias impressas e encadernadas, com capa","Bíblia de Estudo em PDF simples, clicável e digitável","Bíblia Ilustrada Infantil em PDF","Você usa o digital enquanto o impresso é produzido"]},
  {n:"Combo Crianças em Família",ids:["culto_kids","gratidao_kids","oracao_kids","caligrafia_kids"],p:89.90,pi:289.90,l:["Culto doméstico infantil","Diário de gratidão infantil","Cartões de oração infantis","Caderno de caligrafia bíblica"]},
  {n:"Combo Ministério Infantil",ids:["escola_kids","planner_kids","jogo_kids","certificados_kids"],p:99.90,pi:299.90,l:["Escola bíblica infantil, 12 aulas","Planner do ministério infantil","Jogo de cartas bíblico infantil","Certificados e lembrancinhas"]},
  {n:"Combo Ano Novo",ids:["planner2027","calendario2027","palavra2027","leitura2027"],p:94.90,pi:329.90,l:["Planner cristão 2027","Calendário 2027","Kit Minha palavra 2027","Plano de leitura bíblica 2027"]},
@@ -976,8 +977,9 @@ const ALL = P.filter(p=>!p.id.startsWith("biblia")).map(p=>p.id);
 let cmode = "pdf";
 function comboCard(c){
   const pdf = cmode==="pdf";
+  if(c.only && c.only!==(pdf?"pdf":"imp")) return "";
   const ids = pdf ? c.ids : (c.idsP||c.ids);
-  const old = pdf ? sumOf(ids) : ids.reduce((s,id)=>s+byId[id].i,0);
+  const old = pdf ? sumOf(ids) : ids.reduce((s,id)=>s+byId[id].i,0)+(c.ex||0);
   const price = pdf ? c.p : c.pi;
   const pct = Math.round((1-price/old)*100);
   const msg = pdf ? `Olá! Quero o ${c.n} em PDF (${brl(c.p)}).` : `Olá! Quero o ${c.n} IMPRESSO (${brl(c.pi)}). Pode me passar prazo e frete?`;
