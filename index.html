@@ -710,7 +710,7 @@ const P = [
  {id:"certificados_kids",c:"igreja",n:"Certificados e lembrancinhas",t:"6 certificados, marcadores e cartões de aniversário para imprimir.",pg:"11 páginas · A4",d:19.90,i:54.90},
  {id:"kids31",c:"devocionais",n:"31 dias com Jesus, para colorir",t:"Caderno com 31 desenhos para colorir sobre o amor de Deus Pai, com texto curto, atividade, oração e referência bíblica. Só impresso.",pg:"40 páginas · A4",i:89.90,io:true},
  {id:"biblia_adulto",c:"planners",n:"Bíblia de Estudo e Journaling",t:"Os 66 livros com resumo, diário S.O.A.P., páginas para destacar e plano de 12 meses. Não traz o texto bíblico: use com a sua Bíblia.",pg:"227 páginas · A5",d:49.90,vc:59.90,vt:64.90,i:219.90},
- {id:"biblia_kids",c:"devocionais",n:"Bíblia Ilustrada Infantil",t:"30 histórias com ilustrações originais, perguntas, atividade e oração. Traz as referências bíblicas, sem o texto.",pg:"66 páginas · 21 x 21 cm",d:39.90,i:149.90},
+ {id:"biblia_kids",c:"devocionais",n:"Bíblia Ilustrada Infantil",t:"30 histórias com ilustrações originais, perguntas, atividade e oração. Traz as referências bíblicas, sem o texto.",pg:"66 páginas · 21 x 21 cm",d:39.90,i:149.90,both:true},
 ];
 const WHO = {devocional30:["eu"],maes:["eu","familia"],casais:["casal"],advento:["familia"],natal:["familia"],pascoa:["familia"],planner:["eu"],digital:["eu"],jdev:["eu"],memorias:["casal","familia"],gratidao:["eu"],jejum:["eu"],respondidas:["eu"],financas:["eu","familia"],estudos:["eu","celula"],leitura:["eu"],mulheres:["eu"],homens:["eu"],jovens:["eu"],tracker:["eu"],versiculos:["eu","familia"],marcadores:["eu"],cartoes_oracao:["eu","familia"],aniv_casamento:["casal","familia"],celula:["celula"],lideres:["celula"],oracao_grupo:["celula"],escola:["celula","familia"],planner2027:["eu"],calendario2027:["eu","familia","celula"],palavra2027:["eu","familia"],leitura2027:["eu"],jejum21:["eu","celula"],lideres2027:["celula"],caderno_oracao:["eu"],caderno_casal:["casal"],caderno_sermoes:["eu","celula"],culto_kids:["familia"],oracao_kids:["familia"],gratidao_kids:["familia"],advento_kids:["familia"],caligrafia_kids:["familia"],escola_kids:["celula"],planner_kids:["celula"],jogo_kids:["familia","celula"],certificados_kids:["celula"],biblia_adulto:["eu"],biblia_kids:["familia"],kids31:["familia"]};
 P.forEach(p=>p.w=WHO[p.id]||[]);
@@ -767,7 +767,7 @@ function card(p){
       <p>${p.t}</p>
       <button type="button" class="pvb" data-pv="${p.id}">Ver páginas de exemplo</button>
       ${note}
-      ${p.vc?`<div class="prices">${["d","c","t","i"].map(x=>priceBtn(p,x)).join("")}</div>`:`<div class="prices one">${priceBtn(p,f)}</div>`}${only?'<div class="only">Este material é só digital (PDF).</div>':""}${p.io?'<div class="only">Este material é só impresso, não há versão em PDF.</div>':""}
+      ${p.both?`<div class="prices">${["d","i"].map(x=>priceBtn(p,x)).join("")}</div>`:p.vc?`<div class="prices">${["d","c","t","i"].map(x=>priceBtn(p,x)).join("")}</div>`:`<div class="prices one">${priceBtn(p,f)}</div>`}${only?'<div class="only">Este material é só digital (PDF).</div>':""}${p.io?'<div class="only">Este material é só impresso, não há versão em PDF.</div>':""}
     </div>
   </article>`;
 }
