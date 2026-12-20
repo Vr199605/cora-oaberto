@@ -91,7 +91,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
     </div>
     <div class="scene">
       <img src="img/hero.jpg" alt="Planner digital no tablet, devocional aberto, xícara de café e marcador de Bíblia sobre uma mesa" width="1000" height="900">
-      <div class="badge"><b>48 materiais</b>em PDF, uns também impressos</div>
+      <div class="badge"><b>49 materiais</b>em PDF, uns também impressos</div>
     </div>
   </div>
 </section>
@@ -267,7 +267,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:
 <section class="band" aria-label="Destaques">
   <div class="wrap">
     <p class="q">Um tempo com Deus, todos os dias, sem complicação.</p>
-    <div class="nums"><div><b>48</b><span>materiais no catálogo</span></div><div><b>4</b><span>formatos: PDF, clicável, digitável e impresso</span></div><div><b>R$ 14,90</b><span>preço do primeiro PDF</span></div></div>
+    <div class="nums"><div><b>49</b><span>materiais no catálogo</span></div><div><b>4</b><span>formatos: PDF, clicável, digitável e impresso</span></div><div><b>R$ 14,90</b><span>preço do primeiro PDF</span></div></div>
   </div>
 </section>
 
@@ -708,21 +708,22 @@ const P = [
  {id:"planner_kids",c:"igreja",n:"Planner do ministério infantil",t:"Cadastro, presença, escala, plano de aula e recados aos pais.",pg:"22 páginas · A5",d:39.90,i:99.90},
  {id:"jogo_kids",c:"cartoes",n:"Jogo de cartas bíblico infantil",t:"54 cartas de perguntas, ações e bênçãos para recortar e jogar.",pg:"9 páginas · A4",d:24.90,i:64.90},
  {id:"certificados_kids",c:"igreja",n:"Certificados e lembrancinhas",t:"6 certificados, marcadores e cartões de aniversário para imprimir.",pg:"11 páginas · A4",d:19.90,i:54.90},
+ {id:"kids31",c:"devocionais",n:"31 dias com Jesus, para colorir",t:"Caderno com 31 desenhos para colorir sobre o amor de Deus Pai, com texto curto, atividade, oração e referência bíblica. Só impresso.",pg:"40 páginas · A4",i:89.90,io:true},
  {id:"biblia_adulto",c:"planners",n:"Bíblia de Estudo e Journaling",t:"Os 66 livros com resumo, diário S.O.A.P., páginas para destacar e plano de 12 meses. Não traz o texto bíblico: use com a sua Bíblia.",pg:"227 páginas · A5",d:49.90,vc:59.90,vt:64.90,i:219.90},
  {id:"biblia_kids",c:"devocionais",n:"Bíblia Ilustrada Infantil",t:"30 histórias com ilustrações originais, perguntas, atividade e oração. Traz as referências bíblicas, sem o texto.",pg:"66 páginas · 21 x 21 cm",d:39.90,i:149.90},
 ];
-const WHO = {devocional30:["eu"],maes:["eu","familia"],casais:["casal"],advento:["familia"],natal:["familia"],pascoa:["familia"],planner:["eu"],digital:["eu"],jdev:["eu"],memorias:["casal","familia"],gratidao:["eu"],jejum:["eu"],respondidas:["eu"],financas:["eu","familia"],estudos:["eu","celula"],leitura:["eu"],mulheres:["eu"],homens:["eu"],jovens:["eu"],tracker:["eu"],versiculos:["eu","familia"],marcadores:["eu"],cartoes_oracao:["eu","familia"],aniv_casamento:["casal","familia"],celula:["celula"],lideres:["celula"],oracao_grupo:["celula"],escola:["celula","familia"],planner2027:["eu"],calendario2027:["eu","familia","celula"],palavra2027:["eu","familia"],leitura2027:["eu"],jejum21:["eu","celula"],lideres2027:["celula"],caderno_oracao:["eu"],caderno_casal:["casal"],caderno_sermoes:["eu","celula"],culto_kids:["familia"],oracao_kids:["familia"],gratidao_kids:["familia"],advento_kids:["familia"],caligrafia_kids:["familia"],escola_kids:["celula"],planner_kids:["celula"],jogo_kids:["familia","celula"],certificados_kids:["celula"],biblia_adulto:["eu"],biblia_kids:["familia"]};
+const WHO = {devocional30:["eu"],maes:["eu","familia"],casais:["casal"],advento:["familia"],natal:["familia"],pascoa:["familia"],planner:["eu"],digital:["eu"],jdev:["eu"],memorias:["casal","familia"],gratidao:["eu"],jejum:["eu"],respondidas:["eu"],financas:["eu","familia"],estudos:["eu","celula"],leitura:["eu"],mulheres:["eu"],homens:["eu"],jovens:["eu"],tracker:["eu"],versiculos:["eu","familia"],marcadores:["eu"],cartoes_oracao:["eu","familia"],aniv_casamento:["casal","familia"],celula:["celula"],lideres:["celula"],oracao_grupo:["celula"],escola:["celula","familia"],planner2027:["eu"],calendario2027:["eu","familia","celula"],palavra2027:["eu","familia"],leitura2027:["eu"],jejum21:["eu","celula"],lideres2027:["celula"],caderno_oracao:["eu"],caderno_casal:["casal"],caderno_sermoes:["eu","celula"],culto_kids:["familia"],oracao_kids:["familia"],gratidao_kids:["familia"],advento_kids:["familia"],caligrafia_kids:["familia"],escola_kids:["celula"],planner_kids:["celula"],jogo_kids:["familia","celula"],certificados_kids:["celula"],biblia_adulto:["eu"],biblia_kids:["familia"],kids31:["familia"]};
 P.forEach(p=>p.w=WHO[p.id]||[]);
 const WHOS=[["todos","Todos"],["eu","Para mim"],["casal","Para o casal"],["familia","Para minha família"],["celula","Para célula ou igreja"]];
-const TAGS = {devocional30:["Comece por aqui",""],versiculos:["Comece por aqui",""],marcadores:["Oferta de entrada","gold"],planner2027:["Novo 2027","gold"],calendario2027:["Novo 2027","gold"],palavra2027:["Novo 2027","gold"],leitura2027:["Novo 2027","gold"],jejum21:["Novo","gold"],lideres2027:["Novo 2027","gold"],caderno_oracao:["Novo",""],caderno_casal:["Novo",""],caderno_sermoes:["Novo",""],culto_kids:["Novo",""],oracao_kids:["Novo",""],gratidao_kids:["Novo",""],advento_kids:["Novo",""],caligrafia_kids:["Novo",""],escola_kids:["Novo",""],planner_kids:["Novo",""],jogo_kids:["Novo",""],certificados_kids:["Novo",""],biblia_adulto:["Novo","gold"],biblia_kids:["Novo","gold"]};
-const PV = {"devocional30": 4, "maes": 4, "casais": 4, "advento": 4, "natal": 3, "pascoa": 4, "planner": 4, "digital": 4, "jdev": 4, "memorias": 4, "gratidao": 4, "jejum": 4, "respondidas": 4, "financas": 4, "estudos": 4, "leitura": 4, "mulheres": 4, "homens": 4, "jovens": 4, "tracker": 4, "versiculos": 3, "marcadores": 4, "cartoes_oracao": 4, "aniv_casamento": 4, "celula": 4, "lideres": 4, "escola": 4, "oracao_grupo": 4, "planner2027": 4, "calendario2027": 4, "palavra2027": 4, "leitura2027": 4, "jejum21": 4, "lideres2027": 4, "caderno_oracao": 4, "caderno_casal": 4, "caderno_sermoes": 4, "culto_kids": 4, "oracao_kids": 4, "gratidao_kids": 4, "advento_kids": 4, "caligrafia_kids": 4, "escola_kids": 4, "planner_kids": 4, "jogo_kids": 4, "certificados_kids": 4, "biblia_adulto": 4, "biblia_kids": 4};
+const TAGS = {devocional30:["Comece por aqui",""],versiculos:["Comece por aqui",""],marcadores:["Oferta de entrada","gold"],planner2027:["Novo 2027","gold"],calendario2027:["Novo 2027","gold"],palavra2027:["Novo 2027","gold"],leitura2027:["Novo 2027","gold"],jejum21:["Novo","gold"],lideres2027:["Novo 2027","gold"],caderno_oracao:["Novo",""],caderno_casal:["Novo",""],caderno_sermoes:["Novo",""],culto_kids:["Novo",""],oracao_kids:["Novo",""],gratidao_kids:["Novo",""],advento_kids:["Novo",""],caligrafia_kids:["Novo",""],escola_kids:["Novo",""],planner_kids:["Novo",""],jogo_kids:["Novo",""],certificados_kids:["Novo",""],biblia_adulto:["Novo","gold"],biblia_kids:["Novo","gold"],kids31:["Novo, só impresso","gold"]};
+const PV = {"devocional30": 4, "maes": 4, "casais": 4, "advento": 4, "natal": 3, "pascoa": 4, "planner": 4, "digital": 4, "jdev": 4, "memorias": 4, "gratidao": 4, "jejum": 4, "respondidas": 4, "financas": 4, "estudos": 4, "leitura": 4, "mulheres": 4, "homens": 4, "jovens": 4, "tracker": 4, "versiculos": 3, "marcadores": 4, "cartoes_oracao": 4, "aniv_casamento": 4, "celula": 4, "lideres": 4, "escola": 4, "oracao_grupo": 4, "planner2027": 4, "calendario2027": 4, "palavra2027": 4, "leitura2027": 4, "jejum21": 4, "lideres2027": 4, "caderno_oracao": 4, "caderno_casal": 4, "caderno_sermoes": 4, "culto_kids": 4, "oracao_kids": 4, "gratidao_kids": 4, "advento_kids": 4, "caligrafia_kids": 4, "escola_kids": 4, "planner_kids": 4, "jogo_kids": 4, "certificados_kids": 4, "biblia_adulto": 4, "biblia_kids": 4, "kids31": 4};
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 /* total considerando as 3 versões do journal de memórias */
 const sumOf = ids => ids.reduce((s,id)=>s+(id==="biblia_adulto"?byId[id].d+byId[id].vc+byId[id].vt:byId[id].d*(id==="memorias"?3:1)),0);
 
 const JOUR=[
  {k:"biblias",t:"Bíblias para ler e estudar",d:"A Bíblia de estudo com diário para você e a Bíblia ilustrada para as crianças.",ids:["biblia_adulto","biblia_kids"]},
- {k:"kids",t:"Para as crianças",d:"Histórias, orações, desenhos e atividades para a criança crescer perto de Deus.",ids:["culto_kids","gratidao_kids","oracao_kids","advento_kids","caligrafia_kids"]},
+ {k:"kids",t:"Para as crianças",d:"Histórias, orações, desenhos e atividades para a criança crescer perto de Deus.",ids:["culto_kids","gratidao_kids","oracao_kids","advento_kids","caligrafia_kids","kids31"]},
  {k:"ano",t:"Ano novo 2027",d:"Planner, calendário, palavra do ano e leitura bíblica para começar 2027 com Deus.",ids:["planner2027","calendario2027","palavra2027","leitura2027","jejum21"]},
  {k:"orar",t:"Para orar todos os dias",d:"Devocionais, journals e cartões para o seu tempo diário com Deus.",ids:["devocional30","jdev","versiculos","gratidao","cartoes_oracao","jejum","respondidas","marcadores","caderno_oracao"]},
  {k:"organizar",t:"Para organizar o ano",d:"Planners, leitura bíblica e acompanhamento de hábitos.",ids:["planner","digital","leitura","tracker","estudos","financas","mulheres","homens","jovens"]},
@@ -737,7 +738,7 @@ function watchJ(){const sec=document.getElementById("produtos"); if(jio)jio.disc
   if(grid.className!=="jwrap"){sec.style.backgroundColor="";return}
   jio=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)sec.style.backgroundColor=TINT[en.target.dataset.j]})},{rootMargin:"-45% 0px -45% 0px"});
   grid.querySelectorAll(".jb").forEach(x=>jio.observe(x))}
-const COMP={devocional30:"versiculos",versiculos:"marcadores",marcadores:"versiculos",jdev:"gratidao",gratidao:"respondidas",jejum:"respondidas",respondidas:"cartoes_oracao",cartoes_oracao:"versiculos",planner:"leitura",digital:"leitura",leitura:"estudos",tracker:"planner",financas:"planner",estudos:"leitura",mulheres:"jdev",homens:"jdev",jovens:"devocional30",casais:"memorias",maes:"memorias",memorias:"aniv_casamento",aniv_casamento:"cartoes_oracao",advento:"natal",natal:"advento",pascoa:"advento",celula:"lideres",lideres:"celula",oracao_grupo:"celula",escola:"lideres",planner2027:"calendario2027",calendario2027:"palavra2027",palavra2027:"leitura2027",leitura2027:"planner2027",jejum21:"caderno_oracao",lideres2027:"celula",caderno_oracao:"jejum21",caderno_casal:"casais",caderno_sermoes:"estudos",culto_kids:"gratidao_kids",oracao_kids:"culto_kids",gratidao_kids:"oracao_kids",advento_kids:"culto_kids",caligrafia_kids:"gratidao_kids",escola_kids:"planner_kids",planner_kids:"escola_kids",jogo_kids:"certificados_kids",certificados_kids:"jogo_kids",biblia_adulto:"caderno_oracao",biblia_kids:"culto_kids"};
+const COMP={devocional30:"versiculos",versiculos:"marcadores",marcadores:"versiculos",jdev:"gratidao",gratidao:"respondidas",jejum:"respondidas",respondidas:"cartoes_oracao",cartoes_oracao:"versiculos",planner:"leitura",digital:"leitura",leitura:"estudos",tracker:"planner",financas:"planner",estudos:"leitura",mulheres:"jdev",homens:"jdev",jovens:"devocional30",casais:"memorias",maes:"memorias",memorias:"aniv_casamento",aniv_casamento:"cartoes_oracao",advento:"natal",natal:"advento",pascoa:"advento",celula:"lideres",lideres:"celula",oracao_grupo:"celula",escola:"lideres",planner2027:"calendario2027",calendario2027:"palavra2027",palavra2027:"leitura2027",leitura2027:"planner2027",jejum21:"caderno_oracao",lideres2027:"celula",caderno_oracao:"jejum21",caderno_casal:"casais",caderno_sermoes:"estudos",culto_kids:"gratidao_kids",oracao_kids:"culto_kids",gratidao_kids:"oracao_kids",advento_kids:"culto_kids",caligrafia_kids:"gratidao_kids",escola_kids:"planner_kids",planner_kids:"escola_kids",jogo_kids:"certificados_kids",certificados_kids:"jogo_kids",biblia_adulto:"caderno_oracao",biblia_kids:"culto_kids",kids31:"gratidao_kids"};
 let fmt = "d"; const jopen = new Set();
 let cat = "todos", who = "todos";
 const chips = document.getElementById("chips"), grid = document.getElementById("grid"), whoEl = document.getElementById("who"), startgrid = document.getElementById("startgrid");
@@ -753,7 +754,7 @@ function priceBtn(p,f){
   return `<button type="button" class="pr${f==="i"?" imp":""}" data-id="${p.id}" data-f="${f}" aria-pressed="${on}"><small>${FL[f]}</small><strong>${brl(priceOf(p,f))}</strong><em>${on?"✓ No carrinho":"Adicionar ao carrinho"}</em></button>`;
 }
 function card(p){
-  const f = (fmt==="i" && p.i) ? "i" : "d", only = fmt==="i" && !p.i;
+  const f = (p.io || (fmt==="i" && p.i)) ? "i" : "d", only = fmt==="i" && !p.i && !p.io;
   const cb = COMBOS.find(c=>c.ids.includes(p.id));
   let note = "";
   if(cb){const old=sumOf(cb.ids), pct=Math.round((1-cb.p/old)*100); note=`<a class="cbn" href="#combos" data-cmode="pdf">Está no ${cb.n}: economize ${pct}% →</a>`}
@@ -766,7 +767,7 @@ function card(p){
       <p>${p.t}</p>
       <button type="button" class="pvb" data-pv="${p.id}">Ver páginas de exemplo</button>
       ${note}
-      ${p.vc?`<div class="prices">${["d","c","t","i"].map(x=>priceBtn(p,x)).join("")}</div>`:`<div class="prices one">${priceBtn(p,f)}</div>`}${only?'<div class="only">Este material é só digital (PDF).</div>':""}
+      ${p.vc?`<div class="prices">${["d","c","t","i"].map(x=>priceBtn(p,x)).join("")}</div>`:`<div class="prices one">${priceBtn(p,f)}</div>`}${only?'<div class="only">Este material é só digital (PDF).</div>':""}${p.io?'<div class="only">Este material é só impresso, não há versão em PDF.</div>':""}
     </div>
   </article>`;
 }
@@ -821,7 +822,7 @@ function cartExtras(){
   [...cart.keys()].filter(k=>k.startsWith("combo")).forEach(k=>{const ci=Number(k.slice(5).split(":")[0]), f=k.split(":")[1], c=COMBOS[ci]; const ids=f==="d"?c.ids:(c.idsP||c.ids);
     ids.forEach(id=>{if(cart.has(id+":"+f))out+=`<div class="chint warn">${byId[id].n} já está no ${c.n}. <button type="button" class="cadd lnk" data-id="${id}" data-f="${f}">Remover avulso</button></div>`})});
   const seen=new Set(), sug=[];
-  cart.forEach(v=>{if(!v.id)return; const cid=COMP[v.id]; if(!cid||seen.has(cid))return; seen.add(cid); if(cart.has(cid+":d")||cart.has(cid+":i"))return; const q=byId[cid]; sug.push([q,(v.f==="i"&&q.i)?"i":"d"])});
+  cart.forEach(v=>{if(!v.id)return; const cid=COMP[v.id]; if(!cid||seen.has(cid))return; seen.add(cid); if(cart.has(cid+":d")||cart.has(cid+":i"))return; const q=byId[cid]; sug.push([q,(q.io||(v.f==="i"&&q.i))?"i":"d"])});
   sug.slice(0,2).forEach(([q,f])=>{out+=`<div class="chint sug">Combina bem com <b>${q.n}</b>. <button type="button" class="cadd lnk" data-id="${q.id}" data-f="${f}">Adicionar ${f==="d"?"PDF":"impresso"} (+${brl(priceOf(q,f))})</button></div>`});
   return out;
 }
@@ -856,7 +857,7 @@ function fly(r){
 }
 (function(){
   const els=[...document.querySelectorAll(".band .nums b")]; if(!els.length)return;
-  const spec=[v=>String(Math.round(v)),v=>String(Math.round(v)),v=>brl(v)], to=[48,4,14.9], orig=els.map(e=>e.textContent);
+  const spec=[v=>String(Math.round(v)),v=>String(Math.round(v)),v=>brl(v)], to=[49,4,14.9], orig=els.map(e=>e.textContent);
   if(RM||!("IntersectionObserver" in window))return;
   const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return; io.unobserve(en.target); const i=els.indexOf(en.target), t0=performance.now();
     (function tick(now){const k=Math.min(1,(now-t0)/1200), v=to[i]*(1-Math.pow(1-k,3)); en.target.textContent=k<1?spec[i](v):orig[i]; if(k<1)requestAnimationFrame(tick)})(t0)})},{threshold:.6});
@@ -901,8 +902,8 @@ function openPV(id){
   bk.innerHTML=Array.from({length:pvN},(_,i)=>`<div class="lf" style="z-index:${pvN-i}"><img src="img/prev/${id}_${i+1}.jpg" alt="Página de exemplo ${i+1} de ${p.n}" draggable="false"><i class="sp"></i><i class="sh"></i></div>`).join("");
   lv=[...bk.children]; bk.style.setProperty("--ar",".706");
   const im=lv[0].querySelector("img"); const fit=()=>{if(im.naturalWidth)bk.style.setProperty("--ar",(im.naturalWidth/im.naturalHeight).toFixed(4))}; im.complete?fit():im.addEventListener("load",fit);
-  document.getElementById("pvprices").innerHTML=(p.vc?["d","c","t"].map(x=>priceBtn(p,x)).join(""):priceBtn(p,"d"))+(p.i?priceBtn(p,"i"):"");
-  document.getElementById("pvprices").className="prices"+(p.i?"":" one");
+  document.getElementById("pvprices").innerHTML=p.io?priceBtn(p,"i"):(p.vc?["d","c","t"].map(x=>priceBtn(p,x)).join(""):priceBtn(p,"d"))+(p.i?priceBtn(p,"i"):"");
+  document.getElementById("pvprices").className="prices"+(p.i&&!p.io?"":" one");
   setRead(false); zoomTo(1,0,0); pvCount(); pvEl.hidden=false; document.getElementById("pvx").focus();
   const tk=peekT; if(!RM&&pvN>1)setTimeout(()=>{if(tk!==peekT||pvEl.hidden)return; leaf(0,.16,true); setTimeout(()=>{if(tk===peekT)leaf(0,0,true)},520)},700);
 }
@@ -973,7 +974,7 @@ const COMBOS = [
  {n:"Combo Igreja",ids:["celula","lideres","oracao_grupo","escola"],p:114.90,pi:319.90,l:["Estudo de célula","Kit para líderes","Livreto de oração em grupo","Escola dominical infantil"]},
  {n:"Combo Hábitos e Estudo",ids:["tracker","gratidao","jejum","estudos","respondidas"],p:114.90,pi:329.90,l:["Tracker de hábitos","Journal de gratidão","Journal de jejum","Planner de estudos bíblicos","Journal de orações respondidas"]}
 ];
-const ALL = P.filter(p=>!p.id.startsWith("biblia")).map(p=>p.id);
+const ALL = P.filter(p=>!p.id.startsWith("biblia")&&!p.io).map(p=>p.id);
 let cmode = "pdf";
 function comboCard(c){
   const pdf = cmode==="pdf";
@@ -1019,13 +1020,13 @@ const QZ=[
  {q:"Quanto tempo você consegue dedicar por vez?",o:[["5","5 a 10 minutos"],["15","15 a 20 minutos"],["30","30 minutos ou mais"]]},
  {q:"Como você prefere usar?",o:[["tablet","PDF no tablet ou celular"],["casa","PDF para imprimir em casa"],["papel","Impresso e encadernado"]]}
 ];
-const TIME={devocional30:["5","15"],jdev:["15","30"],gratidao:["5","15"],jejum:["15","30"],respondidas:["5","15"],versiculos:["5"],marcadores:["5"],cartoes_oracao:["5","15"],planner:["15","30"],digital:["15","30"],leitura:["15","30"],tracker:["5"],financas:["15","30"],estudos:["30"],mulheres:["15"],homens:["15"],jovens:["15"],casais:["15"],maes:["15"],memorias:["15","30"],aniv_casamento:["5"],advento:["15"],natal:["5"],pascoa:["15"],celula:["30"],lideres:["30"],oracao_grupo:["15","30"],escola:["30"],planner2027:["15","30"],calendario2027:["5"],palavra2027:["5"],leitura2027:["15","30"],jejum21:["15","30"],lideres2027:["30"],caderno_oracao:["15","30"],caderno_casal:["15","30"],caderno_sermoes:["30"],culto_kids:["15"],oracao_kids:["5"],gratidao_kids:["5","15"],advento_kids:["5","15"],caligrafia_kids:["15"],escola_kids:["30"],planner_kids:["30"],jogo_kids:["15"],certificados_kids:["5"],biblia_adulto:["15","30"],biblia_kids:["15"]};
+const TIME={devocional30:["5","15"],jdev:["15","30"],gratidao:["5","15"],jejum:["15","30"],respondidas:["5","15"],versiculos:["5"],marcadores:["5"],cartoes_oracao:["5","15"],planner:["15","30"],digital:["15","30"],leitura:["15","30"],tracker:["5"],financas:["15","30"],estudos:["30"],mulheres:["15"],homens:["15"],jovens:["15"],casais:["15"],maes:["15"],memorias:["15","30"],aniv_casamento:["5"],advento:["15"],natal:["5"],pascoa:["15"],celula:["30"],lideres:["30"],oracao_grupo:["15","30"],escola:["30"],planner2027:["15","30"],calendario2027:["5"],palavra2027:["5"],leitura2027:["15","30"],jejum21:["15","30"],lideres2027:["30"],caderno_oracao:["15","30"],caderno_casal:["15","30"],caderno_sermoes:["30"],culto_kids:["15"],oracao_kids:["5"],gratidao_kids:["5","15"],advento_kids:["5","15"],caligrafia_kids:["15"],escola_kids:["30"],planner_kids:["30"],jogo_kids:["15"],certificados_kids:["5"],biblia_adulto:["15","30"],biblia_kids:["15"],kids31:["15"]};
 const WL=Object.fromEntries(QZ[0].o), TL=Object.fromEntries(QZ[1].o);
 let qs={a:[]};
 function quizPicks(){
   const [w,t,fm]=qs.a;
   const sc=p=>(p.w.includes(w)?4:0)+((TIME[p.id]||[]).includes(t)?2:0)+(fm==="tablet"&&p.id==="digital"?2:0)+(w==="eu"&&p.w.length===1?1:0);
-  return P.filter(p=>fm!=="papel"||p.i).map(p=>[sc(p),p]).sort((a,b)=>b[0]-a[0]).filter(x=>x[0]>0).slice(0,3).map(x=>x[1]);
+  return P.filter(p=>fm!=="papel"?!p.io:p.i).map(p=>[sc(p),p]).sort((a,b)=>b[0]-a[0]).filter(x=>x[0]>0).slice(0,3).map(x=>x[1]);
 }
 function renderQuiz(){
   const box=document.getElementById("qbox"), n=qs.a.length;
@@ -1051,9 +1052,9 @@ function renderCalcList(){
 }
 function updateCalc(){
   document.querySelectorAll("#fcfmt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ff===ff));
-  document.querySelectorAll(".fci").forEach(l=>{const p=byId[l.dataset.fc], off=ff==="i"&&!p.i, inp=l.querySelector("input");
+  document.querySelectorAll(".fci").forEach(l=>{const p=byId[l.dataset.fc], off=(ff==="i"&&!p.i)||(ff==="d"&&p.io), inp=l.querySelector("input");
     if(off)fsel.delete(p.id); inp.disabled=off; inp.checked=fsel.has(p.id); l.classList.toggle("off",off);
-    l.querySelector(".pp").textContent=off?"só PDF":brl(priceOf(p,ff));});
+    l.querySelector(".pp").textContent=off?(p.io?"só impresso":"só PDF"):brl(priceOf(p,ff));});
   const items=[...fsel].map(id=>byId[id]), n=items.length, sub=items.reduce((a,p)=>a+priceOf(p,ff),0), pct=fcPct(n), total=Math.round(sub*(1-pct/100)*100)/100;
   const next=TIERS[ff].find(([m])=>m>n);
   document.getElementById("fcsum").innerHTML=`<h3>Seu combo ${ff==="d"?"em PDF":"impresso"}</h3>
